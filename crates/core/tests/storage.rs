@@ -126,10 +126,7 @@ fn git_commit_is_local_without_device_or_push() {
     // stays local even though auto-push is enabled.
     run(&["git-commit"]);
     assert_eq!(git(&repo, &["rev-list", "--count", "HEAD"]).trim(), "2");
-    assert_eq!(
-        git(&origin, &["rev-list", "--all", "--count"]).trim(),
-        "0"
-    );
+    assert_eq!(git(&origin, &["rev-list", "--all", "--count"]).trim(), "0");
     let tracked = git(&repo, &["ls-tree", "-r", "--name-only", "HEAD"]);
     assert!(tracked.contains("backups/test.json"));
     assert!(!tracked.contains("unrelated.txt"));

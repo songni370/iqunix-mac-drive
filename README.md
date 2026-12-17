@@ -1,5 +1,26 @@
 # IQUNIX-DRIVE
 
+## Rust 0.3.0 · macOS 预览版
+
+使用 Rust + Slint 开发，桌面端优先支持 IQUNIX MQ80 USB。可编辑多层键位、预览灯效、选择性载入备份和找回断线草稿。Git 和通用 VIA 定义管理通过命令行使用。请先用模拟模式体验，真机读写、重插持久化与权限仍需硬件验收。
+
+```sh
+# 桌面演示，隔离草稿和备份，不会打开键盘
+cargo run --locked -p iqunix-desktop -- --demo
+
+# 运行测试并打包，生成 dist/rust/IQUNIX-DRIVE.app
+cargo test --workspace --locked
+./scripts/rust-app.sh
+```
+
+正常启动应用时自动检测有线 MQ80，未连接时进入模拟模式。连接键盘后从右上角设备菜单选择“重新检测设备”。同型号设备使用 USB 位置区分，换接口后请核对原草稿。模拟模式中的“模拟写入”仅作用于本次模拟设备。
+
+[开发、备份与命令行说明](docs/rust-redesign/development.md) · [原始设计稿](docs/rust-redesign/README.md)
+
+## 旧版 Swift 0.2.0
+
+下文仅适用于旧版，保留用于协议对照和回退。原 Homebrew 安装脚本仍指向 Swift 版。
+
 一个**通用**的 macOS 原生 VIA 键盘配置工具 —— 自动识别可配置键盘、匹配键盘定义，离线运行、无需浏览器、无需厂商 Windows 软件。IQUNIX MQ80 有内置的官方定义与专用写入兼容路径。
 
 - SwiftUI + IOKit Raw HID，直接通过键盘自带的 VIA 协议读写。
