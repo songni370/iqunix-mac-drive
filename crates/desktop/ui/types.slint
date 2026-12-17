@@ -1,0 +1,74 @@
+export struct KeyItem {
+    id: int,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    legend: string,
+    label: string,
+    tone: int,
+    modified: bool,
+    selected: bool,
+}
+
+export struct LayerItem {
+    index: int,
+    label: string,
+    active: bool,
+    badge: string,
+    show-badge: bool,
+    hot: bool,
+}
+
+export struct PickerItem {
+    value: int,
+    title: string,
+    hint: string,
+    trailing: string,
+    selected: bool,
+}
+
+export struct EffectItem {
+    value: int,
+    zh: string,
+    en: string,
+}
+
+export struct BackupItem {
+    index: int,
+    name: string,
+    kind: string,
+    time: string,
+    selected: bool,
+    imported: bool,
+}
+
+export struct TextItem {
+    text: string,
+}
+
+export struct DiffKeyItem {
+    layer: string,
+    text: string,
+}
+
+export struct DiffLightItem {
+    label: string,
+    from: string,
+    to: string,
+}
+
+export struct PendingEditItem {
+    index: int,
+    header: string,
+    title: string,
+    change: string,
+    include: bool,
+}
+
+export struct ConflictItem {
+    index: int,
+    title: string,
+    detail: string,
+    choice: int,
+}

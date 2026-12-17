@@ -1,0 +1,2367 @@
+[
+ [
+  50,
+  "KC_NUHS",
+  "#"
+ ],
+ [
+  52,
+  "KC_QUOT",
+  "'"
+ ],
+ [
+  54,
+  "KC_COMM",
+  ","
+ ],
+ [
+  45,
+  "KC_MINS",
+  "-"
+ ],
+ [
+  55,
+  "KC_DOT",
+  "."
+ ],
+ [
+  56,
+  "KC_SLSH",
+  "/"
+ ],
+ [
+  39,
+  "KC_0",
+  "0"
+ ],
+ [
+  30,
+  "KC_1",
+  "1"
+ ],
+ [
+  31,
+  "KC_2",
+  "2"
+ ],
+ [
+  32,
+  "KC_3",
+  "3"
+ ],
+ [
+  33,
+  "KC_4",
+  "4"
+ ],
+ [
+  34,
+  "KC_5",
+  "5"
+ ],
+ [
+  35,
+  "KC_6",
+  "6"
+ ],
+ [
+  36,
+  "KC_7",
+  "7"
+ ],
+ [
+  37,
+  "KC_8",
+  "8"
+ ],
+ [
+  38,
+  "KC_9",
+  "9"
+ ],
+ [
+  51,
+  "KC_SCLN",
+  ";"
+ ],
+ [
+  46,
+  "KC_EQL",
+  "="
+ ],
+ [
+  47,
+  "KC_LBRC",
+  "["
+ ],
+ [
+  49,
+  "KC_BSLS",
+  "\\"
+ ],
+ [
+  100,
+  "KC_NUBS",
+  "\\"
+ ],
+ [
+  48,
+  "KC_RBRC",
+  "]"
+ ],
+ [
+  53,
+  "KC_GRV",
+  "`"
+ ],
+ [
+  4,
+  "KC_A",
+  "A"
+ ],
+ [
+  5,
+  "KC_B",
+  "B"
+ ],
+ [
+  42,
+  "KC_BSPC",
+  "Backspace"
+ ],
+ [
+  6,
+  "KC_C",
+  "C"
+ ],
+ [
+  57,
+  "KC_CAPS",
+  "Caps"
+ ],
+ [
+  7,
+  "KC_D",
+  "D"
+ ],
+ [
+  8,
+  "KC_E",
+  "E"
+ ],
+ [
+  40,
+  "KC_ENT",
+  "Enter"
+ ],
+ [
+  41,
+  "KC_ESC",
+  "Esc"
+ ],
+ [
+  9,
+  "KC_F",
+  "F"
+ ],
+ [
+  10,
+  "KC_G",
+  "G"
+ ],
+ [
+  31766,
+  "KC_GESC",
+  "Grave/Esc"
+ ],
+ [
+  11,
+  "KC_H",
+  "H"
+ ],
+ [
+  12,
+  "KC_I",
+  "I"
+ ],
+ [
+  13,
+  "KC_J",
+  "J"
+ ],
+ [
+  14,
+  "KC_K",
+  "K"
+ ],
+ [
+  15,
+  "KC_L",
+  "L"
+ ],
+ [
+  16,
+  "KC_M",
+  "M"
+ ],
+ [
+  101,
+  "KC_APP",
+  "Menu"
+ ],
+ [
+  17,
+  "KC_N",
+  "N"
+ ],
+ [
+  18,
+  "KC_O",
+  "O"
+ ],
+ [
+  19,
+  "KC_P",
+  "P"
+ ],
+ [
+  20,
+  "KC_Q",
+  "Q"
+ ],
+ [
+  21,
+  "KC_R",
+  "R"
+ ],
+ [
+  22,
+  "KC_S",
+  "S"
+ ],
+ [
+  44,
+  "KC_SPC",
+  "Space"
+ ],
+ [
+  23,
+  "KC_T",
+  "T"
+ ],
+ [
+  43,
+  "KC_TAB",
+  "Tab"
+ ],
+ [
+  24,
+  "KC_U",
+  "U"
+ ],
+ [
+  25,
+  "KC_V",
+  "V"
+ ],
+ [
+  26,
+  "KC_W",
+  "W"
+ ],
+ [
+  27,
+  "KC_X",
+  "X"
+ ],
+ [
+  28,
+  "KC_Y",
+  "Y"
+ ],
+ [
+  29,
+  "KC_Z",
+  "Z"
+ ],
+ [
+  0,
+  "KC_NO",
+  "—"
+ ],
+ [
+  227,
+  "KC_LGUI",
+  "L Command"
+ ],
+ [
+  224,
+  "KC_LCTL",
+  "L Ctrl"
+ ],
+ [
+  226,
+  "KC_LALT",
+  "L Option"
+ ],
+ [
+  225,
+  "KC_LSFT",
+  "L Shift"
+ ],
+ [
+  231,
+  "KC_RGUI",
+  "R Command"
+ ],
+ [
+  228,
+  "KC_RCTL",
+  "R Ctrl"
+ ],
+ [
+  230,
+  "KC_RALT",
+  "R Option"
+ ],
+ [
+  229,
+  "KC_RSFT",
+  "R Shift"
+ ],
+ [
+  58,
+  "KC_F1",
+  "F1"
+ ],
+ [
+  67,
+  "KC_F10",
+  "F10"
+ ],
+ [
+  68,
+  "KC_F11",
+  "F11"
+ ],
+ [
+  69,
+  "KC_F12",
+  "F12"
+ ],
+ [
+  104,
+  "KC_F13",
+  "F13"
+ ],
+ [
+  105,
+  "KC_F14",
+  "F14"
+ ],
+ [
+  106,
+  "KC_F15",
+  "F15"
+ ],
+ [
+  107,
+  "KC_F16",
+  "F16"
+ ],
+ [
+  108,
+  "KC_F17",
+  "F17"
+ ],
+ [
+  109,
+  "KC_F18",
+  "F18"
+ ],
+ [
+  110,
+  "KC_F19",
+  "F19"
+ ],
+ [
+  59,
+  "KC_F2",
+  "F2"
+ ],
+ [
+  111,
+  "KC_F20",
+  "F20"
+ ],
+ [
+  112,
+  "KC_F21",
+  "F21"
+ ],
+ [
+  113,
+  "KC_F22",
+  "F22"
+ ],
+ [
+  114,
+  "KC_F23",
+  "F23"
+ ],
+ [
+  115,
+  "KC_F24",
+  "F24"
+ ],
+ [
+  60,
+  "KC_F3",
+  "F3"
+ ],
+ [
+  61,
+  "KC_F4",
+  "F4"
+ ],
+ [
+  62,
+  "KC_F5",
+  "F5"
+ ],
+ [
+  63,
+  "KC_F6",
+  "F6"
+ ],
+ [
+  64,
+  "KC_F7",
+  "F7"
+ ],
+ [
+  65,
+  "KC_F8",
+  "F8"
+ ],
+ [
+  66,
+  "KC_F9",
+  "F9"
+ ],
+ [
+  76,
+  "KC_DEL",
+  "Delete"
+ ],
+ [
+  77,
+  "KC_END",
+  "End"
+ ],
+ [
+  74,
+  "KC_HOME",
+  "Home"
+ ],
+ [
+  73,
+  "KC_INS",
+  "Insert"
+ ],
+ [
+  72,
+  "KC_PAUS",
+  "Pause"
+ ],
+ [
+  78,
+  "KC_PGDN",
+  "PgDn"
+ ],
+ [
+  75,
+  "KC_PGUP",
+  "PgUp"
+ ],
+ [
+  70,
+  "KC_PSCR",
+  "PrtSc"
+ ],
+ [
+  71,
+  "KC_SLCK",
+  "Scroll Lock"
+ ],
+ [
+  80,
+  "KC_LEFT",
+  "←"
+ ],
+ [
+  82,
+  "KC_UP",
+  "↑"
+ ],
+ [
+  79,
+  "KC_RGHT",
+  "→"
+ ],
+ [
+  81,
+  "KC_DOWN",
+  "↓"
+ ],
+ [
+  85,
+  "KC_PAST",
+  "*"
+ ],
+ [
+  87,
+  "KC_PPLS",
+  "+"
+ ],
+ [
+  86,
+  "KC_PMNS",
+  "-"
+ ],
+ [
+  99,
+  "KC_PDOT",
+  "."
+ ],
+ [
+  84,
+  "KC_PSLS",
+  "/"
+ ],
+ [
+  98,
+  "KC_P0",
+  "0"
+ ],
+ [
+  89,
+  "KC_P1",
+  "1"
+ ],
+ [
+  90,
+  "KC_P2",
+  "2"
+ ],
+ [
+  91,
+  "KC_P3",
+  "3"
+ ],
+ [
+  92,
+  "KC_P4",
+  "4"
+ ],
+ [
+  93,
+  "KC_P5",
+  "5"
+ ],
+ [
+  94,
+  "KC_P6",
+  "6"
+ ],
+ [
+  95,
+  "KC_P7",
+  "7"
+ ],
+ [
+  96,
+  "KC_P8",
+  "8"
+ ],
+ [
+  97,
+  "KC_P9",
+  "9"
+ ],
+ [
+  103,
+  "KC_PEQL",
+  "="
+ ],
+ [
+  88,
+  "KC_PENT",
+  "Enter"
+ ],
+ [
+  83,
+  "KC_NLCK",
+  "Num"
+ ],
+ [
+  189,
+  "KC_BRIU",
+  "Bright +"
+ ],
+ [
+  190,
+  "KC_BRID",
+  "Bright -"
+ ],
+ [
+  178,
+  "KC_CALC",
+  "Calc"
+ ],
+ [
+  162,
+  "KC_CLEAR_AGAIN",
+  "Clear Again"
+ ],
+ [
+  163,
+  "KC_CRSEL",
+  "Crsel"
+ ],
+ [
+  176,
+  "KC_EJCT",
+  "Eject"
+ ],
+ [
+  164,
+  "KC_EXSEL",
+  "Exsel"
+ ],
+ [
+  187,
+  "KC_MFFD",
+  "FF"
+ ],
+ [
+  194,
+  "KC_LPAD",
+  "Lpad"
+ ],
+ [
+  177,
+  "KC_MAIL",
+  "Mail"
+ ],
+ [
+  193,
+  "KC_MCTL",
+  "Mctl"
+ ],
+ [
+  175,
+  "KC_MSEL",
+  "Media"
+ ],
+ [
+  209,
+  "KC_MS_BTN1",
+  "Ms Btn1"
+ ],
+ [
+  210,
+  "KC_MS_BTN2",
+  "Ms Btn2"
+ ],
+ [
+  211,
+  "KC_MS_BTN3",
+  "Ms Btn3"
+ ],
+ [
+  212,
+  "KC_MS_BTN4",
+  "Ms Btn4"
+ ],
+ [
+  206,
+  "KC_MS_DOWN",
+  "Ms Down"
+ ],
+ [
+  207,
+  "KC_MS_LEFT",
+  "Ms Left"
+ ],
+ [
+  208,
+  "KC_MS_RIGHT",
+  "Ms Right"
+ ],
+ [
+  205,
+  "KC_MS_UP",
+  "Ms Up"
+ ],
+ [
+  168,
+  "KC_MUTE",
+  "Mute"
+ ],
+ [
+  179,
+  "KC_MYCM",
+  "My PC"
+ ],
+ [
+  171,
+  "KC_MNXT",
+  "Next"
+ ],
+ [
+  161,
+  "KC_OPER",
+  "Oper"
+ ],
+ [
+  160,
+  "KC_OUT",
+  "Out"
+ ],
+ [
+  174,
+  "KC_MPLY",
+  "Play"
+ ],
+ [
+  102,
+  "KC_POWER",
+  "Power"
+ ],
+ [
+  165,
+  "KC_PWR",
+  "Power"
+ ],
+ [
+  172,
+  "KC_MPRV",
+  "Prev"
+ ],
+ [
+  188,
+  "KC_MRWD",
+  "Rew"
+ ],
+ [
+  166,
+  "KC_SLEP",
+  "Sleep"
+ ],
+ [
+  173,
+  "KC_MSTP",
+  "Stop"
+ ],
+ [
+  169,
+  "KC_VOLU",
+  "Vol +"
+ ],
+ [
+  170,
+  "KC_VOLD",
+  "Vol -"
+ ],
+ [
+  167,
+  "KC_WAKE",
+  "Wake"
+ ],
+ [
+  182,
+  "KC_WWW_BACK",
+  "Www Back"
+ ],
+ [
+  186,
+  "KC_WWW_FAVORITES",
+  "Www Favorites"
+ ],
+ [
+  183,
+  "KC_WWW_FORWARD",
+  "Www Forward"
+ ],
+ [
+  181,
+  "KC_WWW_HOME",
+  "Www Home"
+ ],
+ [
+  185,
+  "KC_WWW_REFRESH",
+  "Www Refresh"
+ ],
+ [
+  180,
+  "KC_WWW_SEARCH",
+  "Www Search"
+ ],
+ [
+  184,
+  "KC_WWW_STOP",
+  "Www Stop"
+ ],
+ [
+  30722,
+  "BL_TOGG",
+  "Backlight Toggle"
+ ],
+ [
+  30724,
+  "BL_INC",
+  "BL +"
+ ],
+ [
+  30723,
+  "BL_DEC",
+  "BL -"
+ ],
+ [
+  30726,
+  "BL_BRTG",
+  "BL Breathe"
+ ],
+ [
+  30725,
+  "BL_STEP",
+  "BL Cycle"
+ ],
+ [
+  30721,
+  "BL_OFF",
+  "BL Off"
+ ],
+ [
+  30720,
+  "BL_ON",
+  "BL On"
+ ],
+ [
+  30764,
+  "RGB_M_B",
+  "Breathe"
+ ],
+ [
+  30759,
+  "RGB_VAI",
+  "Bright +"
+ ],
+ [
+  30760,
+  "RGB_VAD",
+  "Bright -"
+ ],
+ [
+  30770,
+  "RGB_M_G",
+  "Gradient"
+ ],
+ [
+  30755,
+  "RGB_HUI",
+  "Hue +"
+ ],
+ [
+  30756,
+  "RGB_HUD",
+  "Hue -"
+ ],
+ [
+  30768,
+  "RGB_M_K",
+  "Knight"
+ ],
+ [
+  30753,
+  "RGB_MOD",
+  "Mode +"
+ ],
+ [
+  30754,
+  "RGB_RMOD",
+  "Mode -"
+ ],
+ [
+  30771,
+  "RGB_MODE_RGBTEST",
+  "Mode Rgbtest"
+ ],
+ [
+  30763,
+  "RGB_M_P",
+  "Plain"
+ ],
+ [
+  30765,
+  "RGB_M_R",
+  "Rainbow"
+ ],
+ [
+  30752,
+  "RGB_TOG",
+  "RGB Toggle"
+ ],
+ [
+  30793,
+  "RM_VALU",
+  "RM Bright +"
+ ],
+ [
+  30794,
+  "RM_VALD",
+  "RM Bright -"
+ ],
+ [
+  30789,
+  "RM_HUEU",
+  "RM Hue +"
+ ],
+ [
+  30790,
+  "RM_HUED",
+  "RM Hue -"
+ ],
+ [
+  30787,
+  "RM_NEXT",
+  "RM Mode +"
+ ],
+ [
+  30788,
+  "RM_PREV",
+  "RM Mode -"
+ ],
+ [
+  30785,
+  "RM_OFF",
+  "RM Off"
+ ],
+ [
+  30784,
+  "RM_ON",
+  "RM On"
+ ],
+ [
+  30791,
+  "RM_SATU",
+  "RM Sat +"
+ ],
+ [
+  30792,
+  "RM_SATD",
+  "RM Sat -"
+ ],
+ [
+  30795,
+  "RM_SPDU",
+  "RM Speed +"
+ ],
+ [
+  30796,
+  "RM_SPDD",
+  "RM Speed -"
+ ],
+ [
+  30786,
+  "RM_TOGG",
+  "RM Toggle"
+ ],
+ [
+  30757,
+  "RGB_SAI",
+  "Sat +"
+ ],
+ [
+  30758,
+  "RGB_SAD",
+  "Sat -"
+ ],
+ [
+  30767,
+  "RGB_M_SN",
+  "Snake"
+ ],
+ [
+  30761,
+  "RGB_SPI",
+  "Speed +"
+ ],
+ [
+  30762,
+  "RGB_SPD",
+  "Speed -"
+ ],
+ [
+  30766,
+  "RGB_M_SW",
+  "Swirl"
+ ],
+ [
+  30769,
+  "RGB_M_X",
+  "Xmas"
+ ],
+ [
+  1,
+  "KC_TRNS",
+  "▽"
+ ],
+ [
+  121,
+  "KC_AGAIN",
+  "Again"
+ ],
+ [
+  31760,
+  "KC_ASDN",
+  "Asdn"
+ ],
+ [
+  31764,
+  "KC_ASOFF",
+  "Asoff"
+ ],
+ [
+  31763,
+  "KC_ASON",
+  "Ason"
+ ],
+ [
+  31762,
+  "KC_ASRP",
+  "Asrp"
+ ],
+ [
+  31765,
+  "KC_ASTG",
+  "Astg"
+ ],
+ [
+  31761,
+  "KC_ASUP",
+  "Asup"
+ ],
+ [
+  29825,
+  "AU_OFF",
+  "Au Off"
+ ],
+ [
+  29824,
+  "AU_ON",
+  "Au On"
+ ],
+ [
+  29826,
+  "AU_TOG",
+  "Au Tog"
+ ],
+ [
+  155,
+  "KC_CANCEL",
+  "Cancel"
+ ],
+ [
+  29836,
+  "CLICKY_DISABLE",
+  "Clicky Disable"
+ ],
+ [
+  29838,
+  "CLICKY_DOWN",
+  "Clicky Down"
+ ],
+ [
+  29835,
+  "CLICKY_ENABLE",
+  "Clicky Enable"
+ ],
+ [
+  29839,
+  "CLICKY_RESET",
+  "Clicky Reset"
+ ],
+ [
+  29834,
+  "CLICKY_TOGGLE",
+  "Clicky Toggle"
+ ],
+ [
+  29837,
+  "CLICKY_UP",
+  "Clicky Up"
+ ],
+ [
+  156,
+  "KC_CLR",
+  "Clr"
+ ],
+ [
+  31825,
+  "CMB_OFF",
+  "Cmb Off"
+ ],
+ [
+  31824,
+  "CMB_ON",
+  "Cmb On"
+ ],
+ [
+  31826,
+  "CMB_TOG",
+  "Cmb Tog"
+ ],
+ [
+  124,
+  "KC_COPY",
+  "Copy"
+ ],
+ [
+  123,
+  "KC_CUT",
+  "Cut"
+ ],
+ [
+  31746,
+  "DEBUG",
+  "Debug"
+ ],
+ [
+  31830,
+  "DYN_MACRO_PLAY1",
+  "Dyn Macro Play1"
+ ],
+ [
+  31831,
+  "DYN_MACRO_PLAY2",
+  "Dyn Macro Play2"
+ ],
+ [
+  31827,
+  "DYN_REC_START1",
+  "Dyn Rec Start1"
+ ],
+ [
+  31828,
+  "DYN_REC_START2",
+  "Dyn Rec Start2"
+ ],
+ [
+  31829,
+  "DYN_REC_STOP",
+  "Dyn Rec Stop"
+ ],
+ [
+  153,
+  "KC_ERAS",
+  "Eras"
+ ],
+ [
+  116,
+  "KC_EXECUTE",
+  "Execute"
+ ],
+ [
+  126,
+  "KC_FIND",
+  "Find"
+ ],
+ [
+  31863,
+  "FN_MO13",
+  "Fn Mo13"
+ ],
+ [
+  31864,
+  "FN_MO23",
+  "Fn Mo23"
+ ],
+ [
+  144,
+  "KC_HAEN",
+  "Haen"
+ ],
+ [
+  145,
+  "KC_HANJ",
+  "Hanj"
+ ],
+ [
+  117,
+  "KC_HELP",
+  "Help"
+ ],
+ [
+  138,
+  "KC_HENK",
+  "Henk"
+ ],
+ [
+  31813,
+  "HPT_BUZ",
+  "Hpt Buz"
+ ],
+ [
+  31818,
+  "HPT_COND",
+  "Hpt Cond"
+ ],
+ [
+  31817,
+  "HPT_CONI",
+  "Hpt Coni"
+ ],
+ [
+  31816,
+  "HPT_CONT",
+  "Hpt Cont"
+ ],
+ [
+  31820,
+  "HPT_DWLD",
+  "Hpt Dwld"
+ ],
+ [
+  31819,
+  "HPT_DWLI",
+  "Hpt Dwli"
+ ],
+ [
+  31812,
+  "HPT_FBK",
+  "Hpt Fbk"
+ ],
+ [
+  31815,
+  "HPT_MODD",
+  "Hpt Modd"
+ ],
+ [
+  31814,
+  "HPT_MODI",
+  "Hpt Modi"
+ ],
+ [
+  31809,
+  "HPT_OFF",
+  "Hpt Off"
+ ],
+ [
+  31808,
+  "HPT_ON",
+  "Hpt On"
+ ],
+ [
+  31811,
+  "HPT_RST",
+  "Hpt Rst"
+ ],
+ [
+  31810,
+  "HPT_TOG",
+  "Hpt Tog"
+ ],
+ [
+  140,
+  "KC_INT6",
+  "Int6"
+ ],
+ [
+  141,
+  "KC_INT7",
+  "Int7"
+ ],
+ [
+  142,
+  "KC_INT8",
+  "Int8"
+ ],
+ [
+  143,
+  "KC_INT9",
+  "Int9"
+ ],
+ [
+  137,
+  "KC_JYEN",
+  "Jyen"
+ ],
+ [
+  136,
+  "KC_KANA",
+  "Kana"
+ ],
+ [
+  134,
+  "KC_KP_EQUAL_AS400",
+  "Kp Equal As400"
+ ],
+ [
+  146,
+  "KC_LANG3",
+  "Lang3"
+ ],
+ [
+  147,
+  "KC_LANG4",
+  "Lang4"
+ ],
+ [
+  148,
+  "KC_LANG5",
+  "Lang5"
+ ],
+ [
+  149,
+  "KC_LANG6",
+  "Lang6"
+ ],
+ [
+  150,
+  "KC_LANG7",
+  "Lang7"
+ ],
+ [
+  151,
+  "KC_LANG8",
+  "Lang8"
+ ],
+ [
+  152,
+  "KC_LANG9",
+  "Lang9"
+ ],
+ [
+  31772,
+  "KC_LAPO",
+  "Lapo"
+ ],
+ [
+  130,
+  "KC_LCAP",
+  "Lcap"
+ ],
+ [
+  31768,
+  "KC_LCPO",
+  "Lcpo"
+ ],
+ [
+  131,
+  "KC_LNUM",
+  "Lnum"
+ ],
+ [
+  132,
+  "KC_LSCR",
+  "Lscr"
+ ],
+ [
+  31770,
+  "KC_LSPO",
+  "Lspo"
+ ],
+ [
+  28702,
+  "MAGIC_EE_HANDS_LEFT",
+  "Magic Ee Hands Left"
+ ],
+ [
+  28703,
+  "MAGIC_EE_HANDS_RIGHT",
+  "Magic Ee Hands Right"
+ ],
+ [
+  28682,
+  "MAGIC_GUI_OFF",
+  "Magic Gui Off"
+ ],
+ [
+  28681,
+  "MAGIC_GUI_ON",
+  "Magic Gui On"
+ ],
+ [
+  28692,
+  "MAGIC_SWAP_ALT_GUI",
+  "Magic Swap Alt Gui"
+ ],
+ [
+  28699,
+  "MAGIC_SWAP_CTL_GUI",
+  "Magic Swap Ctl Gui"
+ ],
+ [
+  28677,
+  "MAGIC_SWAP_LALT_LGUI",
+  "Magic Swap Lalt Lgui"
+ ],
+ [
+  28695,
+  "MAGIC_SWAP_LCTL_LGUI",
+  "Magic Swap Lctl Lgui"
+ ],
+ [
+  28679,
+  "MAGIC_SWAP_RALT_RGUI",
+  "Magic Swap Ralt Rgui"
+ ],
+ [
+  28697,
+  "MAGIC_SWAP_RCTL_RGUI",
+  "Magic Swap Rctl Rgui"
+ ],
+ [
+  28694,
+  "MAGIC_TOGGLE_ALT_GUI",
+  "Magic Toggle Alt Gui"
+ ],
+ [
+  28701,
+  "MAGIC_TOGGLE_CTL_GUI",
+  "Magic Toggle Ctl Gui"
+ ],
+ [
+  28683,
+  "MAGIC_TOGGLE_GUI",
+  "Magic Toggle Gui"
+ ],
+ [
+  28691,
+  "MAGIC_TOGGLE_NKRO",
+  "Magic Toggle Nkro"
+ ],
+ [
+  28693,
+  "MAGIC_UNSWAP_ALT_GUI",
+  "Magic Unswap Alt Gui"
+ ],
+ [
+  28700,
+  "MAGIC_UNSWAP_CTL_GUI",
+  "Magic Unswap Ctl Gui"
+ ],
+ [
+  28678,
+  "MAGIC_UNSWAP_LALT_LGUI",
+  "Magic Unswap Lalt Lgui"
+ ],
+ [
+  28696,
+  "MAGIC_UNSWAP_LCTL_LGUI",
+  "Magic Unswap Lctl Lgui"
+ ],
+ [
+  28680,
+  "MAGIC_UNSWAP_RALT_RGUI",
+  "Magic Unswap Ralt Rgui"
+ ],
+ [
+  28698,
+  "MAGIC_UNSWAP_RCTL_RGUI",
+  "Magic Unswap Rctl Rgui"
+ ],
+ [
+  118,
+  "KC_MENU",
+  "Menu"
+ ],
+ [
+  139,
+  "KC_MHEN",
+  "Mhen"
+ ],
+ [
+  28953,
+  "MI_A",
+  "Mi A"
+ ],
+ [
+  28969,
+  "MI_A_1",
+  "Mi A 1"
+ ],
+ [
+  28985,
+  "MI_A_2",
+  "Mi A 2"
+ ],
+ [
+  29001,
+  "MI_A_3",
+  "Mi A 3"
+ ],
+ [
+  29017,
+  "MI_A_4",
+  "Mi A 4"
+ ],
+ [
+  29033,
+  "MI_A_5",
+  "Mi A 5"
+ ],
+ [
+  29120,
+  "MI_ALLOFF",
+  "Mi Alloff"
+ ],
+ [
+  28954,
+  "MI_As",
+  "Mi As"
+ ],
+ [
+  28970,
+  "MI_As_1",
+  "Mi As 1"
+ ],
+ [
+  28986,
+  "MI_As_2",
+  "Mi As 2"
+ ],
+ [
+  29002,
+  "MI_As_3",
+  "Mi As 3"
+ ],
+ [
+  29018,
+  "MI_As_4",
+  "Mi As 4"
+ ],
+ [
+  29034,
+  "MI_As_5",
+  "Mi As 5"
+ ],
+ [
+  28955,
+  "MI_B",
+  "Mi B"
+ ],
+ [
+  28971,
+  "MI_B_1",
+  "Mi B 1"
+ ],
+ [
+  28987,
+  "MI_B_2",
+  "Mi B 2"
+ ],
+ [
+  29003,
+  "MI_B_3",
+  "Mi B 3"
+ ],
+ [
+  29019,
+  "MI_B_4",
+  "Mi B 4"
+ ],
+ [
+  29035,
+  "MI_B_5",
+  "Mi B 5"
+ ],
+ [
+  29129,
+  "MI_BENDD",
+  "Mi Bendd"
+ ],
+ [
+  29130,
+  "MI_BENDU",
+  "Mi Bendu"
+ ],
+ [
+  28944,
+  "MI_C",
+  "Mi C"
+ ],
+ [
+  28960,
+  "MI_C_1",
+  "Mi C 1"
+ ],
+ [
+  28976,
+  "MI_C_2",
+  "Mi C 2"
+ ],
+ [
+  28992,
+  "MI_C_3",
+  "Mi C 3"
+ ],
+ [
+  29008,
+  "MI_C_4",
+  "Mi C 4"
+ ],
+ [
+  29024,
+  "MI_C_5",
+  "Mi C 5"
+ ],
+ [
+  29088,
+  "MI_CH1",
+  "Mi Ch1"
+ ],
+ [
+  29097,
+  "MI_CH10",
+  "Mi Ch10"
+ ],
+ [
+  29098,
+  "MI_CH11",
+  "Mi Ch11"
+ ],
+ [
+  29099,
+  "MI_CH12",
+  "Mi Ch12"
+ ],
+ [
+  29100,
+  "MI_CH13",
+  "Mi Ch13"
+ ],
+ [
+  29101,
+  "MI_CH14",
+  "Mi Ch14"
+ ],
+ [
+  29102,
+  "MI_CH15",
+  "Mi Ch15"
+ ],
+ [
+  29103,
+  "MI_CH16",
+  "Mi Ch16"
+ ],
+ [
+  29089,
+  "MI_CH2",
+  "Mi Ch2"
+ ],
+ [
+  29090,
+  "MI_CH3",
+  "Mi Ch3"
+ ],
+ [
+  29091,
+  "MI_CH4",
+  "Mi Ch4"
+ ],
+ [
+  29092,
+  "MI_CH5",
+  "Mi Ch5"
+ ],
+ [
+  29093,
+  "MI_CH6",
+  "Mi Ch6"
+ ],
+ [
+  29094,
+  "MI_CH7",
+  "Mi Ch7"
+ ],
+ [
+  29095,
+  "MI_CH8",
+  "Mi Ch8"
+ ],
+ [
+  29096,
+  "MI_CH9",
+  "Mi Ch9"
+ ],
+ [
+  29104,
+  "MI_CHD",
+  "Mi Chd"
+ ],
+ [
+  29105,
+  "MI_CHU",
+  "Mi Chu"
+ ],
+ [
+  28945,
+  "MI_Cs",
+  "Mi Cs"
+ ],
+ [
+  28961,
+  "MI_Cs_1",
+  "Mi Cs 1"
+ ],
+ [
+  28977,
+  "MI_Cs_2",
+  "Mi Cs 2"
+ ],
+ [
+  28993,
+  "MI_Cs_3",
+  "Mi Cs 3"
+ ],
+ [
+  29009,
+  "MI_Cs_4",
+  "Mi Cs 4"
+ ],
+ [
+  29025,
+  "MI_Cs_5",
+  "Mi Cs 5"
+ ],
+ [
+  28946,
+  "MI_D",
+  "Mi D"
+ ],
+ [
+  28962,
+  "MI_D_1",
+  "Mi D 1"
+ ],
+ [
+  28978,
+  "MI_D_2",
+  "Mi D 2"
+ ],
+ [
+  28994,
+  "MI_D_3",
+  "Mi D 3"
+ ],
+ [
+  29010,
+  "MI_D_4",
+  "Mi D 4"
+ ],
+ [
+  29026,
+  "MI_D_5",
+  "Mi D 5"
+ ],
+ [
+  28947,
+  "MI_Ds",
+  "Mi Ds"
+ ],
+ [
+  28963,
+  "MI_Ds_1",
+  "Mi Ds 1"
+ ],
+ [
+  28979,
+  "MI_Ds_2",
+  "Mi Ds 2"
+ ],
+ [
+  28995,
+  "MI_Ds_3",
+  "Mi Ds 3"
+ ],
+ [
+  29011,
+  "MI_Ds_4",
+  "Mi Ds 4"
+ ],
+ [
+  29027,
+  "MI_Ds_5",
+  "Mi Ds 5"
+ ],
+ [
+  28948,
+  "MI_E",
+  "Mi E"
+ ],
+ [
+  28964,
+  "MI_E_1",
+  "Mi E 1"
+ ],
+ [
+  28980,
+  "MI_E_2",
+  "Mi E 2"
+ ],
+ [
+  28996,
+  "MI_E_3",
+  "Mi E 3"
+ ],
+ [
+  29012,
+  "MI_E_4",
+  "Mi E 4"
+ ],
+ [
+  29028,
+  "MI_E_5",
+  "Mi E 5"
+ ],
+ [
+  28949,
+  "MI_F",
+  "Mi F"
+ ],
+ [
+  28965,
+  "MI_F_1",
+  "Mi F 1"
+ ],
+ [
+  28981,
+  "MI_F_2",
+  "Mi F 2"
+ ],
+ [
+  28997,
+  "MI_F_3",
+  "Mi F 3"
+ ],
+ [
+  29013,
+  "MI_F_4",
+  "Mi F 4"
+ ],
+ [
+  29029,
+  "MI_F_5",
+  "Mi F 5"
+ ],
+ [
+  28950,
+  "MI_Fs",
+  "Mi Fs"
+ ],
+ [
+  28966,
+  "MI_Fs_1",
+  "Mi Fs 1"
+ ],
+ [
+  28982,
+  "MI_Fs_2",
+  "Mi Fs 2"
+ ],
+ [
+  28998,
+  "MI_Fs_3",
+  "Mi Fs 3"
+ ],
+ [
+  29014,
+  "MI_Fs_4",
+  "Mi Fs 4"
+ ],
+ [
+  29030,
+  "MI_Fs_5",
+  "Mi Fs 5"
+ ],
+ [
+  28951,
+  "MI_G",
+  "Mi G"
+ ],
+ [
+  28967,
+  "MI_G_1",
+  "Mi G 1"
+ ],
+ [
+  28983,
+  "MI_G_2",
+  "Mi G 2"
+ ],
+ [
+  28999,
+  "MI_G_3",
+  "Mi G 3"
+ ],
+ [
+  29015,
+  "MI_G_4",
+  "Mi G 4"
+ ],
+ [
+  29031,
+  "MI_G_5",
+  "Mi G 5"
+ ],
+ [
+  28952,
+  "MI_Gs",
+  "Mi Gs"
+ ],
+ [
+  28968,
+  "MI_Gs_1",
+  "Mi Gs 1"
+ ],
+ [
+  28984,
+  "MI_Gs_2",
+  "Mi Gs 2"
+ ],
+ [
+  29000,
+  "MI_Gs_3",
+  "Mi Gs 3"
+ ],
+ [
+  29016,
+  "MI_Gs_4",
+  "Mi Gs 4"
+ ],
+ [
+  29032,
+  "MI_Gs_5",
+  "Mi Gs 5"
+ ],
+ [
+  29125,
+  "MI_LEG",
+  "Mi Leg"
+ ],
+ [
+  29126,
+  "MI_MOD",
+  "Mi Mod"
+ ],
+ [
+  29127,
+  "MI_MODSD",
+  "Mi Modsd"
+ ],
+ [
+  29128,
+  "MI_MODSU",
+  "Mi Modsu"
+ ],
+ [
+  29042,
+  "MI_OCT_0",
+  "Mi Oct 0"
+ ],
+ [
+  29043,
+  "MI_OCT_1",
+  "Mi Oct 1"
+ ],
+ [
+  29044,
+  "MI_OCT_2",
+  "Mi Oct 2"
+ ],
+ [
+  29045,
+  "MI_OCT_3",
+  "Mi Oct 3"
+ ],
+ [
+  29046,
+  "MI_OCT_4",
+  "Mi Oct 4"
+ ],
+ [
+  29047,
+  "MI_OCT_5",
+  "Mi Oct 5"
+ ],
+ [
+  29048,
+  "MI_OCT_6",
+  "Mi Oct 6"
+ ],
+ [
+  29049,
+  "MI_OCT_7",
+  "Mi Oct 7"
+ ],
+ [
+  29041,
+  "MI_OCT_N1",
+  "Mi Oct N1"
+ ],
+ [
+  29040,
+  "MI_OCT_N2",
+  "Mi Oct N2"
+ ],
+ [
+  29050,
+  "MI_OCTD",
+  "Mi Octd"
+ ],
+ [
+  29051,
+  "MI_OCTU",
+  "Mi Octu"
+ ],
+ [
+  28929,
+  "MI_OFF",
+  "Mi Off"
+ ],
+ [
+  28928,
+  "MI_ON",
+  "Mi On"
+ ],
+ [
+  29122,
+  "MI_PORT",
+  "Mi Port"
+ ],
+ [
+  29124,
+  "MI_SOFT",
+  "Mi Soft"
+ ],
+ [
+  29123,
+  "MI_SOST",
+  "Mi Sost"
+ ],
+ [
+  29121,
+  "MI_SUST",
+  "Mi Sust"
+ ],
+ [
+  28930,
+  "MI_TOG",
+  "Mi Tog"
+ ],
+ [
+  29062,
+  "MI_TRNS_0",
+  "Mi Trns 0"
+ ],
+ [
+  29063,
+  "MI_TRNS_1",
+  "Mi Trns 1"
+ ],
+ [
+  29064,
+  "MI_TRNS_2",
+  "Mi Trns 2"
+ ],
+ [
+  29065,
+  "MI_TRNS_3",
+  "Mi Trns 3"
+ ],
+ [
+  29066,
+  "MI_TRNS_4",
+  "Mi Trns 4"
+ ],
+ [
+  29067,
+  "MI_TRNS_5",
+  "Mi Trns 5"
+ ],
+ [
+  29068,
+  "MI_TRNS_6",
+  "Mi Trns 6"
+ ],
+ [
+  29061,
+  "MI_TRNS_N1",
+  "Mi Trns N1"
+ ],
+ [
+  29060,
+  "MI_TRNS_N2",
+  "Mi Trns N2"
+ ],
+ [
+  29059,
+  "MI_TRNS_N3",
+  "Mi Trns N3"
+ ],
+ [
+  29058,
+  "MI_TRNS_N4",
+  "Mi Trns N4"
+ ],
+ [
+  29057,
+  "MI_TRNS_N5",
+  "Mi Trns N5"
+ ],
+ [
+  29056,
+  "MI_TRNS_N6",
+  "Mi Trns N6"
+ ],
+ [
+  29069,
+  "MI_TRNSD",
+  "Mi Trnsd"
+ ],
+ [
+  29070,
+  "MI_TRNSU",
+  "Mi Trnsu"
+ ],
+ [
+  29072,
+  "MI_VEL_0",
+  "Mi Vel 0"
+ ],
+ [
+  29073,
+  "MI_VEL_1",
+  "Mi Vel 1"
+ ],
+ [
+  29082,
+  "MI_VEL_10",
+  "Mi Vel 10"
+ ],
+ [
+  29074,
+  "MI_VEL_2",
+  "Mi Vel 2"
+ ],
+ [
+  29075,
+  "MI_VEL_3",
+  "Mi Vel 3"
+ ],
+ [
+  29076,
+  "MI_VEL_4",
+  "Mi Vel 4"
+ ],
+ [
+  29077,
+  "MI_VEL_5",
+  "Mi Vel 5"
+ ],
+ [
+  29078,
+  "MI_VEL_6",
+  "Mi Vel 6"
+ ],
+ [
+  29079,
+  "MI_VEL_7",
+  "Mi Vel 7"
+ ],
+ [
+  29080,
+  "MI_VEL_8",
+  "Mi Vel 8"
+ ],
+ [
+  29081,
+  "MI_VEL_9",
+  "Mi Vel 9"
+ ],
+ [
+  29083,
+  "MI_VELD",
+  "Mi Veld"
+ ],
+ [
+  29084,
+  "MI_VELU",
+  "Mi Velu"
+ ],
+ [
+  221,
+  "KC_MS_ACCEL0",
+  "Ms Accel0"
+ ],
+ [
+  222,
+  "KC_MS_ACCEL1",
+  "Ms Accel1"
+ ],
+ [
+  223,
+  "KC_MS_ACCEL2",
+  "Ms Accel2"
+ ],
+ [
+  213,
+  "KC_MS_BTN5",
+  "Ms Btn5"
+ ],
+ [
+  214,
+  "KC_MS_BTN6",
+  "Ms Btn6"
+ ],
+ [
+  215,
+  "KC_MS_BTN7",
+  "Ms Btn7"
+ ],
+ [
+  216,
+  "KC_MS_BTN8",
+  "Ms Btn8"
+ ],
+ [
+  218,
+  "KC_MS_WH_DOWN",
+  "Ms Wh Down"
+ ],
+ [
+  219,
+  "KC_MS_WH_LEFT",
+  "Ms Wh Left"
+ ],
+ [
+  220,
+  "KC_MS_WH_RIGHT",
+  "Ms Wh Right"
+ ],
+ [
+  217,
+  "KC_MS_WH_UP",
+  "Ms Wh Up"
+ ],
+ [
+  29843,
+  "MU_MOD",
+  "Mu Mod"
+ ],
+ [
+  29841,
+  "MU_OFF",
+  "Mu Off"
+ ],
+ [
+  29840,
+  "MU_ON",
+  "Mu On"
+ ],
+ [
+  29842,
+  "MU_TOG",
+  "Mu Tog"
+ ],
+ [
+  31776,
+  "OUT_AUTO",
+  "Out Auto"
+ ],
+ [
+  31777,
+  "OUT_USB",
+  "Out Usb"
+ ],
+ [
+  125,
+  "KC_PASTE",
+  "Paste"
+ ],
+ [
+  133,
+  "KC_PCMM",
+  "Pcmm"
+ ],
+ [
+  157,
+  "KC_PRIOR",
+  "Prior"
+ ],
+ [
+  31747,
+  "QK_CLEAR_EEPROM",
+  "Qk Clear Eeprom"
+ ],
+ [
+  31773,
+  "KC_RAPC",
+  "Rapc"
+ ],
+ [
+  31769,
+  "KC_RCPC",
+  "Rcpc"
+ ],
+ [
+  31744,
+  "RESET",
+  "Reset"
+ ],
+ [
+  135,
+  "KC_RO",
+  "Ro"
+ ],
+ [
+  31771,
+  "KC_RSPC",
+  "Rspc"
+ ],
+ [
+  119,
+  "KC_SELECT",
+  "Select"
+ ],
+ [
+  31774,
+  "KC_SFTENT",
+  "Sftent"
+ ],
+ [
+  120,
+  "KC_STOP",
+  "Stop"
+ ],
+ [
+  154,
+  "KC_SYSREQ",
+  "Sysreq"
+ ],
+ [
+  122,
+  "KC_UNDO",
+  "Undo"
+ ],
+ [
+  31767,
+  "VLK_TOG",
+  "Vlk Tog"
+ ]
+]
