@@ -13,6 +13,33 @@ import {
     BackupDetailPanel, BackupsPane, LightingPanel, MappingPanel, OfflinePanel,
 } from "panels.slint";
 
+// MQ80 默认键位 https://iqunix.com/blogs/news/mq80-user-guide
+// 背光总开关无法通过 RGB Matrix 的五项参数判断。
+component LightingShortcuts inherits Rectangle {
+    height: 90px;
+    background: Theme.panel;
+    border-radius: 12px;
+    border-color: Theme.panel-line;
+    border-width: 1px;
+    HorizontalLayout {
+        padding: 12px;
+        spacing: 16px;
+        VerticalLayout {
+            spacing: 5px;
+            Text { text: "键帽背光   ·   Fn + Z 开关"; font-size: 14px; font-weight: 700; color: Theme.text; }
+            Text { text: "Fn + X / C  调暗 / 调亮      Fn + V / N  减速 / 加速"; font-size: 13px; color: Theme.text-2; }
+            Text { text: "Fn + Enter  切换灯效         Fn + 右 Shift  切换颜色"; font-size: 13px; color: Theme.text-2; }
+        }
+        Rectangle { width: 1px; background: Theme.line; }
+        VerticalLayout {
+            spacing: 5px;
+            Text { text: "侧边灯条   ·   请在键盘上操作"; font-size: 14px; font-weight: 700; color: Theme.text; }
+            Text { text: "Fn + [   切换模式"; font-size: 13px; color: Theme.text-2; }
+            Text { text: "Fn + ]   切换颜色"; font-size: 13px; color: Theme.text-2; }
+        }
+    }
+}
+
 component LayerTabsRow inherits Rectangle {
     in property <[LayerItem]> items;
     callback selected(index: int);
@@ -587,7 +614,7 @@ export component AppWindow inherits Window {
                             spacing: 0px;
                             PageHeading {
                                 title: root.device-title;
-                                subtitle: "灯效  /  RGB Matrix";
+                                subtitle: "键帽背光  /  MQ80 默认快捷键";
                                 status-kind: root.status-kind;
                                 status-text: root.status-text;
                             }
@@ -605,13 +632,15 @@ export component AppWindow inherits Window {
                                     vertical-alignment: center;
                                 }
                                 Text {
-                                    text: "屏幕模拟预览";
+                                    text: "模拟预览   ·   应用无法读取背光开关，不亮时请按 Fn + Z";
                                     font-size: 12px;
                                     color: Theme.text-2;
                                     vertical-alignment: center;
                                 }
                             }
                             Rectangle { height: 18px; }
+                            LightingShortcuts { }
+                            Rectangle { height: 14px; }
                             KeyboardCard {
                                 keys: root.keys;
                                 lit-mode: true;
@@ -621,16 +650,6 @@ export component AppWindow inherits Window {
                                 lit-border: root.lit-border;
                                 lit-glow: root.lit-glow;
                                 lit-fill: root.lit-fill;
-                            }
-                            Rectangle { height: 18px; }
-                            Text {
-                                text: root.light-effect == 0
-                                    ? "灯效已关闭，屏幕不显示灯效预览。"
-                                    : "预览仅展示颜色与节奏，实际效果以键盘为准。";
-                                font-size: 12px;
-                                color: Theme.text-2;
-                                height: 18px;
-                                vertical-alignment: center;
                             }
                             Rectangle { height: 24px; }
                             if root.connected : LightingPanel {
@@ -706,8 +725,8 @@ export component AppWindow inherits Window {
                     height: 100%;
                     padding-left: 40px;
                     padding-right: 40px;
-                    padding-top: 46px;
-                    padding-bottom: 54px;
+                    padding-top: root.screen-index == 1 ? 24px : 46px;
+                    padding-bottom: root.screen-index == 1 ? 24px : 54px;
                     spacing: 32px;
 
                     // ---- left content ---------------------------------------
@@ -750,7 +769,7 @@ export component AppWindow inherits Window {
                             spacing: 0px;
                             PageHeading {
                                 title: root.device-title;
-                                subtitle: "灯效  /  RGB Matrix";
+                                subtitle: "键帽背光  /  MQ80 默认快捷键";
                                 status-kind: root.status-kind;
                                 status-text: root.status-text;
                             }
@@ -768,32 +787,30 @@ export component AppWindow inherits Window {
                                     vertical-alignment: center;
                                 }
                                 Text {
-                                    text: "屏幕模拟预览";
+                                    text: "模拟预览   ·   应用无法读取背光开关，不亮时请按 Fn + Z";
                                     font-size: 12px;
                                     color: Theme.text-2;
                                     vertical-alignment: center;
                                 }
                             }
                             Rectangle { height: 22px; }
-                            KeyboardCard {
-                                keys: root.keys;
-                                lit-mode: true;
-                                lit: root.light-preview-enabled;
-                                breathing: root.light-effect == 5;
-                                reduce-motion: root.reduce-motion;
-                                lit-border: root.lit-border;
-                                lit-glow: root.lit-glow;
-                                lit-fill: root.lit-fill;
-                            }
-                            Rectangle { height: 22px; }
-                            Text {
-                                text: root.light-effect == 0
-                                    ? "灯效已关闭，屏幕不显示灯效预览。"
-                                    : "预览仅展示颜色与节奏，实际效果以键盘为准。";
-                                font-size: 12px;
-                                color: Theme.text-2;
-                                height: 18px;
-                                vertical-alignment: center;
+                            LightingShortcuts { }
+                            Rectangle { height: 14px; }
+                            Rectangle {
+                                vertical-stretch: 1;
+                                max-height: 65px + (self.width - 28px) * 0.36;
+                                KeyboardCard {
+                                    width: min(parent.width, 28px + (parent.height - 65px) / 0.36);
+                                    x: (parent.width - self.width) / 2;
+                                    keys: root.keys;
+                                    lit-mode: true;
+                                    lit: root.light-preview-enabled;
+                                    breathing: root.light-effect == 5;
+                                    reduce-motion: root.reduce-motion;
+                                    lit-border: root.lit-border;
+                                    lit-glow: root.lit-glow;
+                                    lit-fill: root.lit-fill;
+                                }
                             }
                         }
 
