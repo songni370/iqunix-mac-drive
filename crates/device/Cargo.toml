@@ -1,0 +1,7 @@
+[package]
+name = "iqunix-device"
+version = "0.3.0"
+edition = "2021"
+description = "VIA Raw HID transport and protocol layer for IQUNIX devices"
+
+[dependencies]
