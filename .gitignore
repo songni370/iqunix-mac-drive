@@ -14,3 +14,6 @@ dist/
 
 # Logs
 *.log
+
+# Rust build artifacts
+/target/
