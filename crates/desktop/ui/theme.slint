@@ -1,0 +1,41 @@
+// Shared theme tokens. The theme follows the system by default and can be
+// overridden from the command line; navigating between screens never
+// switches the theme.
+export global Theme {
+    in-out property <bool> dark: false;
+    in-out property <color> bg: dark ? #191b1d : #f7f6f2;
+    in-out property <color> header-bg: dark ? #1c1e21 : #fbfaf8;
+    in-out property <color> bottom-bg: dark ? #1d2022 : #fcfbf9;
+    in-out property <color> line: dark ? #2d3135 : #e8e5df;
+    in-out property <color> panel: dark ? #24272b : #ffffff;
+    in-out property <color> panel-line: dark ? #383d42 : #e9e6df;
+    in-out property <color> text: dark ? #f1f3f4 : #1b1d1f;
+    in-out property <color> text-2: dark ? #9ca2a8 : #6e7276;
+    in-out property <color> text-3: dark ? #747c82 : #9b9fa2;
+    in-out property <color> accent: dark ? #75e6d0 : #ff5a26;
+    in-out property <color> accent-ink: dark ? #10201e : #ffffff;
+    in-out property <color> accent-soft: dark ? #1e3a37 : #fff0e8;
+    in-out property <color> accent-line: dark ? #4bb9a5 : #ffb59b;
+    in-out property <color> success: dark ? #58d0aa : #1e9c72;
+    in-out property <color> success-soft: dark ? #1c3530 : #e7f5ee;
+    in-out property <color> chip: dark ? #2a2e32 : #eceae4;
+    in-out property <color> seg-bg: dark ? #292c30 : #eae8e2;
+    in-out property <color> seg-active: dark ? #3a3f44 : #ffffff;
+    in-out property <color> input-bg: dark ? #1d2023 : #ffffff;
+    in-out property <color> hover-bg: dark ? #2b3034 : #f3f1ec;
+    in-out property <color> kb-frame: dark ? #232627 : #2c2e2f;
+    in-out property <color> kb-frame-line: dark ? #3b4042 : #3a3c3d;
+    in-out property <color> key-alpha: dark ? #f5f4f0 : #f5f4f0;
+    in-out property <color> key-mod: dark ? #c9c8c4 : #c9c8c4;
+    in-out property <color> key-neutral-dark: dark ? #373b3e : #373b3e;
+    in-out property <color> key-text: dark ? #292c2d : #292c2d;
+    in-out property <color> primary-bg: dark ? #74e6d0 : #1e2021;
+    in-out property <color> primary-ink: dark ? #10201e : #ffffff;
+    in-out property <color> disabled-bg: dark ? #3a3e41 : #c9c8c4;
+    in-out property <color> disabled-ink: dark ? #7b8186 : #ffffff;
+    in-out property <color> warning-bg: dark ? #3a3021 : #fff4e1;
+    in-out property <color> warning-ink: dark ? #f0c37c : #8a5a12;
+    in-out property <color> toast-bg: dark ? #f1f3f4 : #1f2122;
+    in-out property <color> toast-ink: dark ? #1c1e20 : #ffffff;
+    in-out property <color> scrim: #00000066;
+}

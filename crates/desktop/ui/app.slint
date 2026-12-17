@@ -1,0 +1,2107 @@
+import { ScrollView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+export { Theme } from "theme.slint";
+import {
+    BackupItem, ConflictItem, DiffKeyItem, DiffLightItem, EffectItem, KeyItem, LayerItem,
+    PendingEditItem, PickerItem, TextItem,
+} from "types.slint";
+import {
+    CheckBox, ChevronDown, GearGlyph, KeyboardCard, LayerTab, MenuItemRow, NavTab, PrimaryButton,
+    SecondaryButton, TextButton,
+} from "widgets.slint";
+import {
+    BackupDetailPanel, BackupsPane, LightingPanel, MappingPanel, OfflinePanel,
+} from "panels.slint";
+
+component LayerTabsRow inherits Rectangle {
+    in property <[LayerItem]> items;
+    callback selected(index: int);
+    height: 40px;
+    background: transparent;
+    HorizontalLayout {
+        alignment: start;
+        spacing: 12px;
+        for l in root.items : LayerTab {
+            item: l;
+            clicked => { root.selected(l.index); }
+        }
+    }
+}
+
+component AppHeader inherits Rectangle {
+    in property <int> active-tab: 0;
+    in property <bool> is-mock: false;
+    in property <string> device-short: "MQ80";
+    in property <bool> menu-open: false;
+    callback nav-tab(index: int);
+    callback toggle-menu();
+    callback open-settings();
+
+    height: 62px;
+    background: Theme.header-bg;
+    Rectangle {
+        y: parent.height - 1px;
+        height: 1px;
+        width: 100%;
+        background: Theme.line;
+    }
+    Text {
+        x: 40px;
+        y: 18px;
+        height: 26px;
+        vertical-alignment: center;
+        text: "IQUNIX / DRIVE";
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        color: Theme.text;
+    }
+    Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: 9px;
+        width: 214px;
+        height: 44px;
+        border-radius: 12px;
+        background: Theme.seg-bg;
+        HorizontalLayout {
+            padding: 4px;
+            spacing: 0px;
+            NavTab {
+                label: "键位";
+                width: 68.67px;
+                active: root.active-tab == 0;
+                clicked => { root.nav-tab(0); }
+            }
+            NavTab {
+                label: "灯效";
+                width: 68.67px;
+                active: root.active-tab == 1;
+                clicked => { root.nav-tab(1); }
+            }
+            NavTab {
+                label: "备份";
+                width: 68.67px;
+                active: root.active-tab == 2;
+                clicked => { root.nav-tab(2); }
+            }
+        }
+    }
+    // Mock-mode label is always visible so simulated data is clearly marked.
+    if root.is-mock : Rectangle {
+        x: parent.width - 40px - 28px - 12px - 76px - 10px - 64px;
+        y: 20px;
+        width: 64px;
+        height: 22px;
+        border-radius: 11px;
+        background: Theme.chip;
+        Text {
+            text: "模拟模式";
+            width: 100%;
+            height: 100%;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            font-size: 11px;
+            font-weight: 500;
+            color: Theme.text-2;
+        }
+    }
+    Rectangle {
+        x: parent.width - 40px - 28px - 12px - 78px;
+        y: 13px;
+        width: 78px;
+        height: 36px;
+        border-radius: 8px;
+        background: device-touch.has-hover || root.menu-open ? Theme.hover-bg : transparent;
+        HorizontalLayout {
+            padding-left: 8px;
+            padding-right: 8px;
+            spacing: 6px;
+            cross-axis-alignment: center;
+            Text {
+                text: root.device-short;
+                font-size: 13px;
+                font-weight: 500;
+                color: Theme.text;
+                horizontal-stretch: 1;
+                horizontal-alignment: right;
+                vertical-alignment: center;
+            }
+            ChevronDown { tint: Theme.text-2; }
+        }
+        device-touch := TouchArea {
+            width: 100%;
+            height: 100%;
+            mouse-cursor: pointer;
+            clicked => { root.toggle-menu(); }
+        }
+    }
+    Rectangle {
+        x: parent.width - 40px - 28px;
+        y: 17px;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: gear-touch.has-hover ? Theme.hover-bg : transparent;
+        GearGlyph {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+        }
+        gear-touch := TouchArea {
+            width: 100%;
+            height: 100%;
+            mouse-cursor: pointer;
+            clicked => { root.open-settings(); }
+        }
+    }
+}
+
+component PageHeading inherits Rectangle {
+    in property <string> title;
+    in property <string> subtitle;
+    in property <int> status-kind: 0;
+    in property <string> status-text: "USB 已连接";
+    height: 68px;
+    HorizontalLayout {
+        y: 0px;
+        height: 38px;
+        spacing: 12px;
+        alignment: start;
+        cross-axis-alignment: center;
+        Text {
+            text: root.title;
+            font-size: 28px;
+            font-weight: 700;
+            color: Theme.text;
+            horizontal-stretch: 0;
+            vertical-alignment: center;
+        }
+        Rectangle {
+            width: root.status-kind == 0 ? 98px : (root.status-kind == 1 ? 66px : 82px);
+            height: 26px;
+            border-radius: 7px;
+            background: root.status-kind == 0
+                ? Theme.success-soft
+                : root.status-kind == 1
+                    ? Theme.accent-soft
+                    : Theme.chip;
+            HorizontalLayout {
+                padding-left: 10px;
+                padding-right: 10px;
+                spacing: 6px;
+                cross-axis-alignment: center;
+                if root.status-kind == 0 : Rectangle {
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 4px;
+                    background: Theme.success;
+                }
+                Text {
+                    text: root.status-text;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: root.status-kind == 0
+                        ? Theme.success
+                        : root.status-kind == 1
+                            ? Theme.accent
+                            : Theme.text-2;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+    Text {
+        x: 0px;
+        y: 48px;
+        height: 20px;
+        vertical-alignment: center;
+        text: root.subtitle;
+        font-size: 13px;
+        color: Theme.text-2;
+    }
+}
+
+component MappingFooter inherits Rectangle {
+    in property <bool> has-changes: false;
+    in property <bool> can-undo: false;
+    in property <bool> can-redo: false;
+    callback undo();
+    callback redo();
+    height: 24px;
+    HorizontalLayout {
+        padding-right: 52px;
+        spacing: 10px;
+        cross-axis-alignment: center;
+        Rectangle {
+            width: 7px;
+            height: 7px;
+            border-radius: 4px;
+            background: root.has-changes ? Theme.accent : Theme.text-3;
+        }
+        Text {
+            text: root.has-changes ? "已修改" : "未修改";
+            font-size: 12px;
+            font-weight: 600;
+            color: root.has-changes ? Theme.accent : Theme.text-3;
+            vertical-alignment: center;
+        }
+        Rectangle { width: 4px; }
+        Text {
+            text: "点击键帽更改映射";
+            font-size: 12px;
+            color: Theme.text-2;
+            vertical-alignment: center;
+        }
+        Rectangle { horizontal-stretch: 1; }
+        TextButton {
+            label: "⌘ Z 撤销";
+            bw: 74px;
+            tint: root.can-undo ? Theme.text-2 : Theme.text-3;
+            enabled: root.can-undo;
+            clicked => { root.undo(); }
+        }
+        TextButton {
+            label: "⇧ ⌘ Z 重做";
+            bw: 90px;
+            tint: root.can-redo ? Theme.text-2 : Theme.text-3;
+            enabled: root.can-redo;
+            clicked => { root.redo(); }
+        }
+    }
+}
+
+export component AppWindow inherits Window {
+    title: "IQUNIX Drive";
+    preferred-width: 1320px;
+    preferred-height: 800px;
+    min-width: 980px;
+    min-height: 680px;
+    background: Theme.bg;
+
+    // ---- navigation & device ------------------------------------------------
+    in-out property <int> screen-index: 0;
+    in-out property <bool> is-mock: true;
+    in-out property <bool> connected: true;
+    in-out property <bool> busy: false;
+    in-out property <string> busy-label: "";
+    in-out property <string> device-title: "IQUNIX MQ80";
+    in-out property <string> device-short: "MQ80";
+    in-out property <string> device-id-text: "";
+    in-out property <int> status-kind: 0;
+    in-out property <string> status-text: "USB 已连接";
+    in-out property <string> mode-notice: "";
+    in-out property <string> notice: "";
+    in-out property <string> version-text: "";
+
+    // ---- mapping ------------------------------------------------------------
+    in-out property <int> selected-layer: 0;
+    in-out property <bool> has-keymap-changes: false;
+    in-out property <bool> has-lighting-changes: false;
+    in-out property <int> diff-count: 0;
+    in-out property <string> bar-summary: "";
+    in-out property <bool> can-undo: false;
+    in-out property <bool> can-redo: false;
+    in-out property <[KeyItem]> keys: [];
+    in-out property <[LayerItem]> layers: [];
+    in-out property <string> selected-key-title: "";
+    in-out property <string> selected-key-context: "";
+    in-out property <string> selected-key-action: "";
+    in-out property <bool> selected-key-changed: false;
+    in-out property <string> search-text: "";
+    in-out property <int> picker-mode: 0;
+    in-out property <string> picker-heading: "";
+    in-out property <bool> picker-show-sections: true;
+    in-out property <[PickerItem]> picker-items: [];
+
+    // ---- lighting -----------------------------------------------------------
+    in-out property <int> light-effect: 5;
+    in-out property <string> light-effect-name: "呼吸";
+    in-out property <string> light-effect-en: "Breathe";
+    in-out property <int> light-brightness: 3;
+    in-out property <int> light-speed: 2;
+    in-out property <int> light-hue: 121;
+    in-out property <int> light-saturation: 184;
+    in-out property <string> light-hue-name: "薄荷青";
+    in-out property <int> light-sat-percent: 72;
+    in-out property <bool> light-preview-enabled: true;
+    in-out property <bool> light-simulatable: true;
+    in-out property <bool> reduce-motion: false;
+    in-out property <[EffectItem]> effects: [];
+    in-out property <color> lit-border: #6fe3cc;
+    in-out property <color> lit-glow: #55e0c6;
+    in-out property <color> lit-fill: #1d3a37;
+
+    // ---- backups ------------------------------------------------------------
+    in-out property <int> backup-filter: 0;
+    in-out property <[BackupItem]> backups: [];
+    in-out property <bool> has-backups: false;
+    in-out property <bool> detail-visible: false;
+    in-out property <string> detail-name: "";
+    in-out property <bool> detail-compatible: true;
+    in-out property <string> detail-badge: "";
+    in-out property <[TextItem]> detail-mismatches: [];
+    in-out property <int> detail-key-count: 0;
+    in-out property <[DiffKeyItem]> detail-key-diffs: [];
+    in-out property <bool> restore-keymap: false;
+    in-out property <int> detail-light-count: 0;
+    in-out property <[DiffLightItem]> detail-light-diffs: [];
+    in-out property <bool> restore-lighting: false;
+    in-out property <bool> detail-has-macros: false;
+    in-out property <string> restore-summary: "未选择备份";
+    in-out property <bool> restore-load-enabled: false;
+
+    // ---- dialogs ------------------------------------------------------------
+    in-out property <int> dialog: 0;
+    in-out property <string> dialog-title: "";
+    in-out property <string> dialog-body: "";
+    in-out property <string> dialog-note: "";
+    in-out property <string> dialog-subject: "";
+    in-out property <bool> dialog-closable: true;
+    in-out property <string> export-json: "";
+    in-out property <string> backup-name-input: "";
+    in-out property <string> import-path-input: "";
+    in-out property <[PendingEditItem]> pending-edits: [];
+    in-out property <int> pending-count: 0;
+    in-out property <[ConflictItem]> conflicts: [];
+    in-out property <bool> conflicts-ready: false;
+    in-out property <string> conflicts-heading: "";
+    in-out property <string> conflicts-sub: "";
+
+    // ---- diagnostics / settings --------------------------------------------
+    in-out property <string> diag-mode: "";
+    in-out property <string> diag-device: "";
+    in-out property <string> diag-state: "";
+    in-out property <string> diag-device-id: "";
+    in-out property <string> diag-backup-dir: "";
+    in-out property <string> diag-draft-dir: "";
+    in-out property <string> diag-mock-dir: "";
+    in-out property <string> diag-definition: "";
+    in-out property <int> reconnect-scenario: 0;
+
+    // ---- toast --------------------------------------------------------------
+    in-out property <string> toast-text: "";
+    in-out property <int> toast-kind: 0;
+    in-out property <string> toast-action-label: "";
+
+    // ---- callbacks ----------------------------------------------------------
+    callback nav-tab(index: int);
+    callback open-settings();
+    callback open-diagnostics();
+    callback dismiss-notice();
+    callback device-reconnect();
+    callback device-disconnect-demo();
+    callback select-layer(index: int);
+    callback select-key(id: int);
+    callback pick-keycode(value: int);
+    callback search-edited(text: string);
+    callback set-picker-mode(mode: int);
+    callback undo();
+    callback redo();
+    callback request-revert();
+    callback request-write-keymap();
+    callback set-effect(value: int);
+    callback set-brightness(value: int);
+    callback set-speed(value: int);
+    callback set-hue(value: int);
+    callback set-saturation(value: int);
+    callback revert-lighting();
+    callback request-write-lighting();
+    callback set-backup-filter(filter: int);
+    callback select-backup(index: int);
+    callback toggle-restore-keymap();
+    callback toggle-restore-lighting();
+    callback load-backup-draft();
+    callback open-new-backup();
+    callback open-import();
+    callback import-sample(compatible: bool);
+    callback open-export();
+    callback open-delete();
+    callback open-backup-folder();
+    callback request-reconnect();
+    callback close-dialog();
+    callback dialog-primary();
+    callback toggle-pending-edit(index: int);
+    callback set-backup-name(text: string);
+    callback set-import-path(text: string);
+    callback confirm-import-path();
+    callback choose-conflict(index: int, choice: int);
+    callback set-all-conflicts(choice: int);
+    callback set-reconnect-scenario(scenario: int);
+    callback set-reduce-motion(on: bool);
+    callback toast-action();
+    callback dismiss-toast();
+
+    property <bool> narrow: self.width < 1120px;
+    property <bool> device-menu-open: false;
+    property <bool> show-bottom-bar:
+        root.screen-index == 0 ? (root.has-keymap-changes || !root.connected)
+        : root.screen-index == 1 ? (root.has-lighting-changes || !root.connected)
+        : root.has-backups;
+
+    forward-focus: keyboard-focus;
+    keyboard-focus := FocusScope {
+        width: 100%;
+        height: 100%;
+        key-pressed(event) => {
+            if (event.modifiers.control && (event.text == "z" || event.text == "Z")) {
+                if (event.modifiers.shift) { root.redo(); } else { root.undo(); }
+                return accept;
+            }
+            if (event.text == "\u{001b}") {
+                if (root.dialog != 0 && root.dialog-closable) {
+                    root.close-dialog();
+                    return accept;
+                }
+                if (root.device-menu-open) {
+                    root.device-menu-open = false;
+                    return accept;
+                }
+            }
+            return reject;
+        }
+
+        VerticalLayout {
+            width: 100%;
+            height: 100%;
+            spacing: 0px;
+            padding: 0px;
+
+            AppHeader {
+                height: 62px;
+                active-tab: root.screen-index;
+                is-mock: root.is-mock;
+                device-short: root.device-short;
+                menu-open: root.device-menu-open;
+                nav-tab(index) => { root.nav-tab(index); }
+                toggle-menu() => { root.device-menu-open = !root.device-menu-open; }
+                open-settings() => {
+                    root.device-menu-open = false;
+                    root.open-settings();
+                }
+            }
+
+            if root.notice != "" : Rectangle {
+                height: 38px;
+                background: Theme.warning-bg;
+                HorizontalLayout {
+                    padding-left: 40px;
+                    padding-right: 30px;
+                    spacing: 12px;
+                    cross-axis-alignment: center;
+                    Text {
+                        text: "提示";
+                        font-size: 11.5px;
+                        font-weight: 700;
+                        color: Theme.warning-ink;
+                        vertical-alignment: center;
+                    }
+                    Text {
+                        text: root.notice;
+                        font-size: 12.5px;
+                        color: Theme.warning-ink;
+                        horizontal-stretch: 1;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                    TextButton {
+                        label: "知道了";
+                        bw: 56px;
+                        tint: Theme.warning-ink;
+                        clicked => { root.dismiss-notice(); }
+                    }
+                }
+            }
+
+            Rectangle {
+                vertical-stretch: 1;
+                width: 100%;
+                background: Theme.bg;
+
+                if root.narrow : ScrollView {
+                    width: 100%;
+                    height: 100%;
+                    VerticalLayout {
+                        width: 100%;
+                        padding-left: 32px;
+                        padding-right: 32px;
+                        padding-top: 26px;
+                        padding-bottom: 30px;
+                        spacing: 0px;
+
+                        if root.screen-index == 0 : VerticalLayout {
+                            spacing: 0px;
+                            PageHeading {
+                                title: root.device-title;
+                                subtitle: "键位映射  /  84 键";
+                                status-kind: root.status-kind;
+                                status-text: root.status-text;
+                            }
+                            Rectangle { height: 16px; }
+                            LayerTabsRow {
+                                items: root.layers;
+                                height: 40px;
+                                selected(index) => { root.select-layer(index); }
+                            }
+                            Rectangle { height: 20px; }
+                            KeyboardCard {
+                                keys: root.keys;
+                                key-clicked(id) => { root.select-key(id); }
+                            }
+                            Rectangle { height: 18px; }
+                            MappingFooter {
+                                height: 24px;
+                                has-changes: root.has-keymap-changes;
+                                can-undo: root.can-undo;
+                                can-redo: root.can-redo;
+                                undo() => { root.undo(); }
+                                redo() => { root.redo(); }
+                            }
+                            Rectangle { height: 24px; }
+                            if root.connected : MappingPanel {
+                                width: 100%;
+                                height: 560px;
+                                key-title: root.selected-key-title;
+                                key-context: root.selected-key-context;
+                                key-action: root.selected-key-action;
+                                key-changed: root.selected-key-changed;
+                                search-text <=> root.search-text;
+                                picker-mode: root.picker-mode;
+                                picker-heading: root.picker-heading;
+                                picker-show-sections: root.picker-show-sections;
+                                picker-items: root.picker-items;
+                                pick-keycode(value) => { root.pick-keycode(value); }
+                                search-edited(text) => { root.search-edited(text); }
+                                set-picker-mode(mode) => { root.set-picker-mode(mode); }
+                            }
+                            if !root.connected : OfflinePanel {
+                                width: 100%;
+                                height: 520px;
+                                device-title: root.device-title;
+                                busy: root.busy;
+                                busy-label: root.busy-label;
+                                request-reconnect() => { root.request-reconnect(); }
+                                open-diagnostics() => { root.open-diagnostics(); }
+                            }
+                        }
+
+                        if root.screen-index == 1 : VerticalLayout {
+                            spacing: 0px;
+                            PageHeading {
+                                title: root.device-title;
+                                subtitle: "灯效  /  RGB Matrix";
+                                status-kind: root.status-kind;
+                                status-text: root.status-text;
+                            }
+                            Rectangle { height: 6px; }
+                            HorizontalLayout {
+                                height: 28px;
+                                spacing: 12px;
+                                alignment: start;
+                                cross-axis-alignment: center;
+                                Text {
+                                    text: root.light-effect-name;
+                                    font-size: 20px;
+                                    font-weight: 700;
+                                    color: Theme.text;
+                                    vertical-alignment: center;
+                                }
+                                Text {
+                                    text: "屏幕模拟预览";
+                                    font-size: 12px;
+                                    color: Theme.text-2;
+                                    vertical-alignment: center;
+                                }
+                            }
+                            Rectangle { height: 18px; }
+                            KeyboardCard {
+                                keys: root.keys;
+                                lit-mode: true;
+                                lit: root.light-preview-enabled;
+                                breathing: root.light-effect == 5;
+                                reduce-motion: root.reduce-motion;
+                                lit-border: root.lit-border;
+                                lit-glow: root.lit-glow;
+                                lit-fill: root.lit-fill;
+                            }
+                            Rectangle { height: 18px; }
+                            Text {
+                                text: root.light-effect == 0
+                                    ? "灯效已关闭，屏幕不显示灯效预览。"
+                                    : "预览仅展示颜色与节奏，实际效果以键盘为准。";
+                                font-size: 12px;
+                                color: Theme.text-2;
+                                height: 18px;
+                                vertical-alignment: center;
+                            }
+                            Rectangle { height: 24px; }
+                            if root.connected : LightingPanel {
+                                width: 100%;
+                                height: 540px;
+                                effect: root.light-effect;
+                                effect-name: root.light-effect-name;
+                                effect-en: root.light-effect-en;
+                                brightness: root.light-brightness;
+                                speed: root.light-speed;
+                                hue: root.light-hue;
+                                saturation: root.light-saturation;
+                                hue-name: root.light-hue-name;
+                                sat-percent: root.light-sat-percent;
+                                effects: root.effects;
+                                set-effect(value) => { root.set-effect(value); }
+                                set-brightness(value) => { root.set-brightness(value); }
+                                set-speed(value) => { root.set-speed(value); }
+                                set-hue(value) => { root.set-hue(value); }
+                                set-saturation(value) => { root.set-saturation(value); }
+                            }
+                            if !root.connected : OfflinePanel {
+                                width: 100%;
+                                height: 520px;
+                                device-title: root.device-title;
+                                busy: root.busy;
+                                busy-label: root.busy-label;
+                                request-reconnect() => { root.request-reconnect(); }
+                                open-diagnostics() => { root.open-diagnostics(); }
+                            }
+                        }
+
+                        if root.screen-index == 2 : VerticalLayout {
+                            spacing: 0px;
+                            BackupsPane {
+                                backups: root.backups;
+                                filter: root.backup-filter;
+                                device-title: root.device-title;
+                                height: 460px;
+                                set-filter(filter) => { root.set-backup-filter(filter); }
+                                new-backup() => { root.open-new-backup(); }
+                                open-import() => { root.open-import(); }
+                                open-folder() => { root.open-backup-folder(); }
+                                select-backup(index) => { root.select-backup(index); }
+                            }
+                            Rectangle { height: 22px; }
+                            BackupDetailPanel {
+                                width: 100%;
+                                height: 560px;
+                                has-detail: root.detail-visible;
+                                detail-name: root.detail-name;
+                                compatible: root.detail-compatible;
+                                badge-text: root.detail-badge;
+                                mismatches: root.detail-mismatches;
+                                key-count: root.detail-key-count;
+                                key-diffs: root.detail-key-diffs;
+                                restore-keymap: root.restore-keymap;
+                                light-count: root.detail-light-count;
+                                light-diffs: root.detail-light-diffs;
+                                restore-lighting: root.restore-lighting;
+                                has-macros: root.detail-has-macros;
+                                toggle-keymap() => { root.toggle-restore-keymap(); }
+                                toggle-lighting() => { root.toggle-restore-lighting(); }
+                                export-json() => { root.open-export(); }
+                                delete-backup() => { root.open-delete(); }
+                            }
+                        }
+                    }
+                }
+
+                if !root.narrow : HorizontalLayout {
+                    width: 100%;
+                    height: 100%;
+                    padding-left: 40px;
+                    padding-right: 40px;
+                    padding-top: 46px;
+                    padding-bottom: 54px;
+                    spacing: 32px;
+
+                    // ---- left content ---------------------------------------
+                    Rectangle {
+                        horizontal-stretch: 1;
+                        background: transparent;
+    if root.screen-index == 0 : VerticalLayout {
+                            width: 100%;
+                            spacing: 0px;
+                            PageHeading {
+                                title: root.device-title;
+                                subtitle: "键位映射  /  84 键";
+                                status-kind: root.status-kind;
+                                status-text: root.status-text;
+                            }
+                            Rectangle { height: 22px; }
+                            LayerTabsRow {
+                                items: root.layers;
+                                height: 40px;
+                                selected(index) => { root.select-layer(index); }
+                            }
+                            Rectangle { height: 30px; }
+                            KeyboardCard {
+                                keys: root.keys;
+                                key-clicked(id) => { root.select-key(id); }
+                            }
+                            Rectangle { height: 22px; }
+                            MappingFooter {
+                                height: 24px;
+                                has-changes: root.has-keymap-changes;
+                                can-undo: root.can-undo;
+                                can-redo: root.can-redo;
+                                undo() => { root.undo(); }
+                                redo() => { root.redo(); }
+                            }
+                        }
+
+                        if root.screen-index == 1 : VerticalLayout {
+                            width: 100%;
+                            spacing: 0px;
+                            PageHeading {
+                                title: root.device-title;
+                                subtitle: "灯效  /  RGB Matrix";
+                                status-kind: root.status-kind;
+                                status-text: root.status-text;
+                            }
+                            Rectangle { height: 12px; }
+                            HorizontalLayout {
+                                height: 28px;
+                                spacing: 12px;
+                                alignment: start;
+                                cross-axis-alignment: center;
+                                Text {
+                                    text: root.light-effect-name;
+                                    font-size: 20px;
+                                    font-weight: 700;
+                                    color: Theme.text;
+                                    vertical-alignment: center;
+                                }
+                                Text {
+                                    text: "屏幕模拟预览";
+                                    font-size: 12px;
+                                    color: Theme.text-2;
+                                    vertical-alignment: center;
+                                }
+                            }
+                            Rectangle { height: 22px; }
+                            KeyboardCard {
+                                keys: root.keys;
+                                lit-mode: true;
+                                lit: root.light-preview-enabled;
+                                breathing: root.light-effect == 5;
+                                reduce-motion: root.reduce-motion;
+                                lit-border: root.lit-border;
+                                lit-glow: root.lit-glow;
+                                lit-fill: root.lit-fill;
+                            }
+                            Rectangle { height: 22px; }
+                            Text {
+                                text: root.light-effect == 0
+                                    ? "灯效已关闭，屏幕不显示灯效预览。"
+                                    : "预览仅展示颜色与节奏，实际效果以键盘为准。";
+                                font-size: 12px;
+                                color: Theme.text-2;
+                                height: 18px;
+                                vertical-alignment: center;
+                            }
+                        }
+
+                        if root.screen-index == 2 : BackupsPane {
+                            width: 100%;
+                            height: 100%;
+                            backups: root.backups;
+                            filter: root.backup-filter;
+                            device-title: root.device-title;
+                            set-filter(filter) => { root.set-backup-filter(filter); }
+                            new-backup() => { root.open-new-backup(); }
+                            open-import() => { root.open-import(); }
+                            open-folder() => { root.open-backup-folder(); }
+                            select-backup(index) => { root.select-backup(index); }
+                        }
+
+                    }
+
+                    // ---- right sidebar --------------------------------------
+                    if root.screen-index == 0 && root.connected : MappingPanel {
+                        width: 340px;
+                        key-title: root.selected-key-title;
+                        key-context: root.selected-key-context;
+                        key-action: root.selected-key-action;
+                        key-changed: root.selected-key-changed;
+                        search-text <=> root.search-text;
+                        picker-mode: root.picker-mode;
+                        picker-heading: root.picker-heading;
+                        picker-show-sections: root.picker-show-sections;
+                        picker-items: root.picker-items;
+                        pick-keycode(value) => { root.pick-keycode(value); }
+                        search-edited(text) => { root.search-edited(text); }
+                        set-picker-mode(mode) => { root.set-picker-mode(mode); }
+                    }
+                    if root.screen-index == 0 && !root.connected : OfflinePanel {
+                        width: 340px;
+                        device-title: root.device-title;
+                        busy: root.busy;
+                        busy-label: root.busy-label;
+                        request-reconnect() => { root.request-reconnect(); }
+                        open-diagnostics() => { root.open-diagnostics(); }
+                    }
+                    if root.screen-index == 1 && root.connected : LightingPanel {
+                        width: 340px;
+                        effect: root.light-effect;
+                        effect-name: root.light-effect-name;
+                        effect-en: root.light-effect-en;
+                        brightness: root.light-brightness;
+                        speed: root.light-speed;
+                        hue: root.light-hue;
+                        saturation: root.light-saturation;
+                        hue-name: root.light-hue-name;
+                        sat-percent: root.light-sat-percent;
+                        effects: root.effects;
+                        set-effect(value) => { root.set-effect(value); }
+                        set-brightness(value) => { root.set-brightness(value); }
+                        set-speed(value) => { root.set-speed(value); }
+                        set-hue(value) => { root.set-hue(value); }
+                        set-saturation(value) => { root.set-saturation(value); }
+                    }
+                    if root.screen-index == 1 && !root.connected : OfflinePanel {
+                        width: 340px;
+                        device-title: root.device-title;
+                        busy: root.busy;
+                        busy-label: root.busy-label;
+                        request-reconnect() => { root.request-reconnect(); }
+                        open-diagnostics() => { root.open-diagnostics(); }
+                    }
+                    if root.screen-index == 2 : BackupDetailPanel {
+                        width: 340px;
+                        has-detail: root.detail-visible;
+                        detail-name: root.detail-name;
+                        compatible: root.detail-compatible;
+                        badge-text: root.detail-badge;
+                        mismatches: root.detail-mismatches;
+                        key-count: root.detail-key-count;
+                        key-diffs: root.detail-key-diffs;
+                        restore-keymap: root.restore-keymap;
+                        light-count: root.detail-light-count;
+                        light-diffs: root.detail-light-diffs;
+                        restore-lighting: root.restore-lighting;
+                        has-macros: root.detail-has-macros;
+                        toggle-keymap() => { root.toggle-restore-keymap(); }
+                        toggle-lighting() => { root.toggle-restore-lighting(); }
+                        export-json() => { root.open-export(); }
+                        delete-backup() => { root.open-delete(); }
+                    }
+                }
+            }
+
+            // ---- bottom action bar ------------------------------------------
+            if root.show-bottom-bar : Rectangle {
+                height: 60px;
+                background: Theme.bottom-bg;
+                Rectangle {
+                    y: 0px;
+                    height: 1px;
+                    width: 100%;
+                    background: Theme.line;
+                }
+                HorizontalLayout {
+                    padding-left: 40px;
+                    padding-right: 40px;
+                    spacing: 16px;
+                    cross-axis-alignment: center;
+                    HorizontalLayout {
+                        horizontal-stretch: 1;
+                        spacing: 24px;
+                        alignment: start;
+                        cross-axis-alignment: center;
+
+                        if root.screen-index == 0 && !root.connected : Text {
+                            text: "离线草稿";
+                            font-size: 12.5px;
+                            font-weight: 500;
+                            color: Theme.text-2;
+                            vertical-alignment: center;
+                        }
+                        if root.screen-index == 0 && !root.connected : Text {
+                            text: root.diff-count > 0 ? root.bar-summary : "没有未写入的修改";
+                            font-size: 12.5px;
+                            color: Theme.text;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                        if root.screen-index == 0 && root.connected && root.has-keymap-changes : Text {
+                            text: root.diff-count + " 处修改";
+                            font-size: 12.5px;
+                            font-weight: 700;
+                            color: Theme.accent;
+                            vertical-alignment: center;
+                        }
+                        if root.screen-index == 0 && root.connected && root.has-keymap-changes : Text {
+                            text: root.bar-summary;
+                            font-size: 12.5px;
+                            color: Theme.text;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+
+                        if root.screen-index == 1 && root.connected && root.has-lighting-changes : Text {
+                            text: "灯效草稿";
+                            font-size: 12.5px;
+                            font-weight: 600;
+                            color: Theme.text;
+                            vertical-alignment: center;
+                        }
+                        if root.screen-index == 1 && root.connected && root.has-lighting-changes : Text {
+                            text: "尚未写入键盘";
+                            font-size: 12.5px;
+                            color: Theme.text-2;
+                            vertical-alignment: center;
+                        }
+                        if root.screen-index == 1 && !root.connected : Text {
+                            text: "离线草稿";
+                            font-size: 12.5px;
+                            font-weight: 500;
+                            color: Theme.text-2;
+                            vertical-alignment: center;
+                        }
+                        if root.screen-index == 1 && !root.connected : Text {
+                            text: root.has-lighting-changes ? "灯效修改尚未写入键盘" : "连接后可写入灯效";
+                            font-size: 12.5px;
+                            color: Theme.text;
+                            vertical-alignment: center;
+                        }
+
+                        if root.screen-index == 2 : Text {
+                            text: root.restore-summary;
+                            font-size: 12.5px;
+                            color: Theme.text-2;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                    }
+
+                    if root.screen-index == 0 && !root.connected : PrimaryButton {
+                        label: root.busy ? root.busy-label : "等待连接";
+                        bw: 100px;
+                        enabled: false;
+                    }
+                    if root.screen-index == 0 && root.connected && root.has-keymap-changes : TextButton {
+                        label: "撤销修改";
+                        bw: 76px;
+                        tint: Theme.text;
+                        enabled: !root.busy;
+                        clicked => { root.request-revert(); }
+                    }
+                    if root.screen-index == 0 && root.connected && root.has-keymap-changes : PrimaryButton {
+                        label: root.busy ? root.busy-label : root.is-mock ? "模拟写入" : "写入键盘";
+                        bw: root.busy ? 116px : 96px;
+                        enabled: !root.busy;
+                        clicked => { root.request-write-keymap(); }
+                    }
+                    if root.screen-index == 1 && !root.connected : PrimaryButton {
+                        label: root.busy ? root.busy-label : "等待连接";
+                        bw: 100px;
+                        enabled: false;
+                    }
+                    if root.screen-index == 1 && root.connected && root.has-lighting-changes : TextButton {
+                        label: "撤销修改";
+                        bw: 76px;
+                        tint: Theme.text;
+                        enabled: !root.busy;
+                        clicked => { root.revert-lighting(); }
+                    }
+                    if root.screen-index == 1 && root.connected && root.has-lighting-changes : PrimaryButton {
+                        label: root.busy ? root.busy-label : root.is-mock ? "模拟写入" : "写入灯效";
+                        bw: root.busy ? 116px : 96px;
+                        enabled: !root.busy;
+                        clicked => { root.request-write-lighting(); }
+                    }
+                    if root.screen-index == 2 : PrimaryButton {
+                        label: "载入草稿";
+                        bw: 100px;
+                        enabled: root.restore-load-enabled && !root.busy;
+                        clicked => { root.load-backup-draft(); }
+                    }
+                }
+            }
+        }
+
+        // ---- toast --------------------------------------------------------------
+        if root.toast-text != "" : Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: parent.height - (root.show-bottom-bar ? 122px : 84px);
+            width: min(parent.width - 80px, 640px);
+            height: 54px;
+            border-radius: 12px;
+            background: Theme.toast-bg;
+            drop-shadow-blur: 22px;
+            drop-shadow-color: #00000040;
+            drop-shadow-offset-y: 6px;
+            HorizontalLayout {
+                padding-left: 16px;
+                padding-right: 8px;
+                spacing: 10px;
+                cross-axis-alignment: center;
+                Rectangle {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 4px;
+                    background: root.toast-kind == 1 ? #34c793 : (root.toast-kind == 2 ? #ff6b5a : #9aa0a6);
+                }
+                Text {
+                    text: root.toast-text;
+                    font-size: 12.5px;
+                    color: Theme.toast-ink;
+                    horizontal-stretch: 1;
+                    vertical-alignment: center;
+                    wrap: word-wrap;
+                }
+                if root.toast-action-label != "" : TextButton {
+                    label: root.toast-action-label;
+                    bw: 92px;
+                    tint: Theme.dark ? #ff9a70 : #ffb392;
+                    clicked => { root.toast-action(); }
+                }
+                TextButton {
+                    label: "×";
+                    bw: 26px;
+                    tint: Theme.toast-ink;
+                    clicked => { root.dismiss-toast(); }
+                }
+            }
+        }
+
+        // ---- device menu --------------------------------------------------------
+        if root.device-menu-open : Rectangle {
+            width: 100%;
+            height: 100%;
+            TouchArea {
+                width: 100%;
+                height: 100%;
+                clicked => { root.device-menu-open = false; }
+            }
+            Rectangle {
+                x: parent.width - 344px;
+                y: 54px;
+                width: 312px;
+                height: root.is-mock ? 306px : 268px;
+                border-radius: 12px;
+                background: Theme.panel;
+                border-width: 1px;
+                border-color: Theme.panel-line;
+                drop-shadow-blur: 26px;
+                drop-shadow-color: #00000040;
+                drop-shadow-offset-y: 8px;
+                VerticalLayout {
+                    padding: 14px;
+                    spacing: 6px;
+                    HorizontalLayout {
+                        height: 22px;
+                        spacing: 8px;
+                        cross-axis-alignment: center;
+                        Text {
+                            text: root.device-title;
+                            font-size: 13px;
+                            font-weight: 600;
+                            color: Theme.text;
+                            vertical-alignment: center;
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                        Text {
+                            text: root.status-text;
+                            font-size: 11px;
+                            font-weight: 600;
+                            color: root.status-kind == 0 ? Theme.success : (root.status-kind == 1 ? Theme.accent : Theme.text-2);
+                            vertical-alignment: center;
+                        }
+                    }
+                    Text {
+                        text: root.mode-notice;
+                        font-size: 11px;
+                        color: Theme.text-2;
+                        wrap: word-wrap;
+                    }
+                    Text {
+                        text: root.device-id-text;
+                        font-size: 11px;
+                        color: Theme.text-3;
+                        wrap: word-wrap;
+                    }
+                    Rectangle { height: 1px; background: Theme.line; }
+                    MenuItemRow {
+                        label: root.connected ? "重新检测设备" : "重新连接设备";
+                        clicked => {
+                            root.device-menu-open = false;
+                            root.device-reconnect();
+                        }
+                    }
+                    if root.is-mock && root.connected : MenuItemRow {
+                        label: "模拟断开连接";
+                        clicked => {
+                            root.device-menu-open = false;
+                            root.device-disconnect-demo();
+                        }
+                    }
+                    if root.is-mock && !root.connected : MenuItemRow {
+                        label: "按当前场景重新连接";
+                        clicked => {
+                            root.device-menu-open = false;
+                            root.request-reconnect();
+                        }
+                    }
+                    MenuItemRow {
+                        label: "连接诊断";
+                        clicked => {
+                            root.device-menu-open = false;
+                            root.open-diagnostics();
+                        }
+                    }
+                    MenuItemRow {
+                        label: "设置";
+                        clicked => {
+                            root.device-menu-open = false;
+                            root.open-settings();
+                        }
+                    }
+                }
+            }
+        }
+
+        // ---- dialogs ------------------------------------------------------------
+        if root.dialog != 0 : Rectangle {
+            width: 100%;
+            height: 100%;
+            background: Theme.scrim;
+            TouchArea {
+                width: 100%;
+                height: 100%;
+            }
+
+            // 1: write confirm
+            if root.dialog == 1 : Rectangle {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                width: 500px;
+                height: 420px;
+                border-radius: 16px;
+                background: Theme.panel;
+                border-width: 1px;
+                border-color: Theme.panel-line;
+                drop-shadow-blur: 34px;
+                drop-shadow-color: #00000055;
+                drop-shadow-offset-y: 12px;
+                VerticalLayout {
+                    padding: 24px;
+                    spacing: 0px;
+                    Text {
+                        text: root.dialog-title;
+                        font-size: 17px;
+                        font-weight: 700;
+                        color: Theme.text;
+                        height: 24px;
+                        vertical-alignment: center;
+                    }
+                    Rectangle { height: 8px; }
+                    Text {
+                        text: root.dialog-body;
+                        font-size: 12.5px;
+                        color: Theme.text-2;
+                        wrap: word-wrap;
+                    }
+                    Rectangle { height: 14px; }
+                    ScrollView {
+                        vertical-stretch: 1;
+                        width: 100%;
+                        VerticalLayout {
+                            width: 100%;
+                            spacing: 4px;
+                            padding-right: 4px;
+                            for e in root.pending-edits : VerticalLayout {
+                                spacing: 2px;
+                                if e.header != "" : Text {
+                                    text: e.header;
+                                    font-size: 11.5px;
+                                    font-weight: 600;
+                                    color: Theme.text-3;
+                                    height: 24px;
+                                    vertical-alignment: center;
+                                }
+                                Rectangle {
+                                    height: 40px;
+                                    border-radius: 8px;
+                                    background: Theme.input-bg;
+                                    border-width: 1px;
+                                    border-color: Theme.panel-line;
+                                    HorizontalLayout {
+                                        padding-left: 10px;
+                                        padding-right: 10px;
+                                        spacing: 10px;
+                                        cross-axis-alignment: center;
+                                        CheckBox {
+                                            checked: e.include;
+                                            toggled => { root.toggle-pending-edit(e.index); }
+                                        }
+                                        Text {
+                                            text: e.title;
+                                            width: 146px;
+                                            font-size: 12.5px;
+                                            font-weight: 500;
+                                            color: Theme.text;
+                                            vertical-alignment: center;
+                                            overflow: elide;
+                                        }
+                                        Text {
+                                            text: e.change;
+                                            horizontal-stretch: 1;
+                                            font-size: 12.5px;
+                                            font-weight: 600;
+                                            color: Theme.accent;
+                                            vertical-alignment: center;
+                                            overflow: elide;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Rectangle { height: 12px; }
+                    Text {
+                        text: root.dialog-note;
+                        font-size: 11.5px;
+                        color: Theme.text-3;
+                        height: 18px;
+                        vertical-alignment: center;
+                    }
+                    Rectangle { height: 12px; }
+                    HorizontalLayout {
+                        height: 40px;
+                        spacing: 10px;
+                        cross-axis-alignment: center;
+                        Rectangle { horizontal-stretch: 1; }
+                        Text {
+                            text: root.pending-count + " 个键已选择";
+                            font-size: 12px;
+                            color: Theme.text-2;
+                            vertical-alignment: center;
+                        }
+                        SecondaryButton {
+                            label: "取消";
+                            bw: 76px;
+                            bh: 36px;
+                            clicked => { root.close-dialog(); }
+                        }
+                        PrimaryButton {
+                            label: "确认写入";
+                            bw: 104px;
+                            enabled: root.pending-count > 0 && !root.busy;
+                            clicked => { root.dialog-primary(); }
+                        }
+                    }
+                }
+            }
+
+            // 2: revert confirm
+            if root.dialog == 2 : Rectangle {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                width: 420px;
+                height: 224px;
+                border-radius: 16px;
+                background: Theme.panel;
+                border-width: 1px;
+                border-color: Theme.panel-line;
+                drop-shadow-blur: 34px;
+                drop-shadow-color: #00000055;
+                drop-shadow-offset-y: 12px;
+                VerticalLayout {
+                    padding: 24px;
+                    spacing: 0px;
+                    Text {
+                        text: root.dialog-title;
+                        font-size: 17px;
+                        font-weight: 700;
+                        color: Theme.text;
+                        height: 24px;
+                        vertical-alignment: center;
+                    }
+                    Rectangle { height: 10px; }
+                    Text {
+                        text: root.dialog-body;
+                        font-size: 13px;
+                        color: Theme.text-2;
+                        wrap: word-wrap;
+                    }
+                    Rectangle { height: 10px; }
+                    Text {
+                        text: root.dialog-note;
+                        font-size: 11.5px;
+                        color: Theme.text-3;
+                        wrap: word-wrap;
+                    }
+                    Rectangle { vertical-stretch: 1; }
+                    HorizontalLayout {
+                        height: 40px;
+                        spacing: 10px;
+                        cross-axis-alignment: center;
+                        Rectangle { horizontal-stretch: 1; }
+                        SecondaryButton {
+                            label: "取消";
+                            bw: 76px;
+                            bh: 36px;
+                            clicked => { root.close-dialog(); }
+                        }
+                        PrimaryButton {
+                            label: "撤销修改";
+                            bw: 100px;
+                            enabled: true;
+                            clicked => { root.dialog-primary(); }
+                        }
+                    }
+                }
+            }
+
+            // 3: export JSON
+            if root.dialog == 3 : Rectangle {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                width: 660px;
+                height: 520px;
+                border-radius: 16px;
+                background: Theme.panel;
+                border-width: 1px;
+                border-color: Theme.panel-line;
+                drop-shadow-blur: 34px;
+                drop-shadow-color: #00000055;
+                drop-shadow-offset-y: 12px;
+                VerticalLayout {
+                    padding: 24px;
+                    spacing: 0px;
+                    HorizontalLayout {
+                        height: 24px;
+                        Text {
+                            text: root.dialog-title;
+                            font-size: 17px;
+                            font-weight: 700;
+                            color: Theme.text;
+                            vertical-alignment: center;
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                        Text {
+                            text: root.dialog-subject;
+                            font-size: 12px;
+                            color: Theme.text-2;
+                            vertical-alignment: center;
+                        }
+                    }
+                    Rectangle { height: 12px; }
+                    Rectangle {
+                        vertical-stretch: 1;
+                        border-radius: 9px;
+                        background: Theme.input-bg;
+                        border-width: 1px;
+                        border-color: Theme.panel-line;
+                        ScrollView {
+                            width: 100%;
+                            height: 100%;
+                            Text {
+                                x: 12px;
+                                y: 10px;
+                                width: parent.width - 24px;
+                                text: root.export-json;
+                                font-family: "Menlo";
+                                font-size: 11px;
+                                color: Theme.text-2;
+                                wrap: word-wrap;
+                            }
+                        }
+                    }
+                    Rectangle { height: 14px; }
+                    HorizontalLayout {
+                        height: 40px;
+                        spacing: 10px;
+                        cross-axis-alignment: center;
+                        Text {
+                            text: "JSON · 可能包含宏数据";
+                            font-size: 11.5px;
+                            color: Theme.text-3;
+                            horizontal-stretch: 1;
+                            vertical-alignment: center;
+                        }
+                        TextButton { label: "取消"; bw: 58px; clicked => { root.close-dialog(); } }
+                        PrimaryButton {
+                            label: "另存为…";
+                            bw: 92px;
+                            clicked => { root.dialog-primary(); }
+                        }
+                    }
+                }
+            }
+
+            // 4: import JSON
+            if root.dialog == 4 : Rectangle {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                width: 480px;
+                height: root.is-mock ? 388px : 286px;
+                border-radius: 16px;
+                background: Theme.panel;
+                border-width: 1px;
+                border-color: Theme.panel-line;
+                drop-shadow-blur: 34px;
+                drop-shadow-color: #00000055;
+                drop-shadow-offset-y: 12px;
+                VerticalLayout {
+                    padding: 24px;
+                    spacing: 0px;
+                    Text {
+                        text: root.dialog-title;
+                        font-size: 17px;
+                        font-weight: 700;
+                        color: Theme.text;
+                        height: 24px;
+                        vertical-alignment: center;
+                    }
+                    Rectangle { height: 8px; }
+                    Text {
+                        text: root.dialog-body;
+                        font-size: 12.5px;
+                        color: Theme.text-2;
+                        wrap: word-wrap;
+                    }
+                    Rectangle { height: 14px; }
+                    Text {
+                        text: "备份 JSON 文件路径";
+                        font-size: 11.5px;
+                        color: Theme.text-3;
+                        height: 18px;
+                        vertical-alignment: center;
+                    }
+                    Rectangle { height: 6px; }
+                    Rectangle {
+                        height: 40px;
+                        border-radius: 9px;
+                        background: Theme.input-bg;
+                        border-width: 1px;
+                        border-color: Theme.panel-line;
+                        if root.import-path-input == "" : Text {
+                            x: 12px;
+                            height: 100%;
+                            vertical-alignment: center;
+                            text: "例如：/Users/me/Backups/Manual-办公配置-20261216-180600.json";
+                            font-size: 12px;
+                            color: Theme.text-3;
+                            overflow: elide;
+                        }
+                        TextInput {
+                            x: 12px;
+                            width: parent.width - 24px;
+                            height: 100%;
+                            vertical-alignment: center;
+                            font-size: 12.5px;
+                            color: Theme.text;
+                            selection-background-color: Theme.accent;
+                            selection-foreground-color: Theme.accent-ink;
+                            text <=> root.import-path-input;
+                            edited => { root.set-import-path(self.text); }
+                        }
+                    }
+                    if root.is-mock : VerticalLayout {
+                        spacing: 0px;
+                        Rectangle { height: 14px; }
+                        Text {
+                            text: "演示示例（仅模拟模式）";
+                            font-size: 11.5px;
+                            color: Theme.text-3;
+                            height: 18px;
+                            vertical-alignment: center;
+                        }
+                        Rectangle { height: 8px; }
+                        HorizontalLayout {
+                            height: 36px;
+                            spacing: 8px;
+                            SecondaryButton {
+                                label: "导入兼容示例";
+                                bw: 118px;
+                                bh: 36px;
+                                clicked => { root.import-sample(true); }
+                            }
+                            SecondaryButton {
+                                label: "导入不兼容示例";
+                                bw: 128px;
+                                bh: 36px;
+                                clicked => { root.import-sample(false); }
+                            }
+                        }
+                    }
+                    Rectangle { vertical-stretch: 1; }
+                    HorizontalLayout {
+                        height: 40px;
+                        spacing: 10px;
+                        cross-axis-alignment: center;
+                        Rectangle { horizontal-stretch: 1; }
+                        SecondaryButton {
+                            label: "取消";
+                            bw: 76px;
+                            bh: 36px;
+                            clicked => { root.close-dialog(); }
+                        }
+                        PrimaryButton {
+                            label: "导入";
+                            bw: 84px;
+                            enabled: root.import-path-input != "";
+                            clicked => { root.confirm-import-path(); }
+                        }
+                    }
+                }
+            }
+
+            // 5: new backup
+            if root.dialog == 5 : Rectangle {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                width: 420px;
+                height: 256px;
+                border-radius: 16px;
+                background: Theme.panel;
+                border-width: 1px;
+                border-color: Theme.panel-line;
+                drop-shadow-blur: 34px;
+                drop-shadow-color: #00000055;
+                drop-shadow-offset-y: 12px;
+                VerticalLayout {
+                    padding: 24px;
+                    spacing: 0px;
+                    Text {
+                        text: root.dialog-title;
+                        font-size: 17px;
+                        font-weight: 700;
+                        color: Theme.text;
+                        height: 24px;
+                        vertical-alignment: center;
+                    }
+                    Rectangle { height: 8px; }
+                    Text {
+                        text: root.dialog-body;
+                        font-size: 12.5px;
+                        color: Theme.text-2;
+                        wrap: word-wrap;
+                    }
+                    Rectangle { height: 14px; }
+                    Text {
+                        text: "备份名称";
+                        font-size: 11.5px;
+                        color: Theme.text-3;
+                        height: 18px;
+                        vertical-alignment: center;
+                    }
+                    Rectangle { height: 6px; }
+                    Rectangle {
+                        height: 40px;
+                        border-radius: 9px;
+                        background: Theme.input-bg;
+                        border-width: 1px;
+                        border-color: Theme.panel-line;
+                        TextInput {
+                            x: 12px;
+                            width: parent.width - 24px;
+                            height: 100%;
+                            vertical-alignment: center;
+                            font-size: 13px;
+                            color: Theme.text;
+                            selection-background-color: Theme.accent;
+                            selection-foreground-color: Theme.accent-ink;
+                            text <=> root.backup-name-input;
+                            edited => { root.set-backup-name(self.text); }
+                        }
+                    }
+                    Rectangle { height: 8px; }
+                    Text {
+                        text: root.dialog-note;
+                        font-size: 11.5px;
+                        color: Theme.text-3;
+                        wrap: word-wrap;
+                    }
+                    Rectangle { vertical-stretch: 1; }
+                    HorizontalLayout {
+                        height: 40px;
+                        spacing: 10px;
+                        cross-axis-alignment: center;
+                        Rectangle { horizontal-stretch: 1; }
+                        SecondaryButton {
+                            label: "取消";
+                            bw: 76px;
+                            bh: 36px;
+                            clicked => { root.close-dialog(); }
+                        }
+                        PrimaryButton {
+                            label: "立即备份";
+                            bw: 96px;
+                            enabled: !root.busy && root.backup-name-input != "";
+                            clicked => { root.dialog-primary(); }
+                        }
+                    }
+                }
+            }
+
+            // 6: delete confirm
+            if root.dialog == 6 : Rectangle {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                width: 440px;
+                height: 240px;
+                border-radius: 16px;
+                background: Theme.panel;
+                border-width: 1px;
+                border-color: Theme.panel-line;
+                drop-shadow-blur: 34px;
+                drop-shadow-color: #00000055;
+                drop-shadow-offset-y: 12px;
+                VerticalLayout {
+                    padding: 24px;
+                    spacing: 0px;
+                    Text {
+                        text: root.dialog-title;
+                        font-size: 17px;
+                        font-weight: 700;
+                        color: Theme.text;
+                        height: 24px;
+                        vertical-alignment: center;
+                    }
+                    Rectangle { height: 10px; }
+                    Text {
+                        text: root.dialog-body;
+                        font-size: 12.5px;
+                        color: Theme.text-2;
+                        wrap: word-wrap;
+                    }
+                    Rectangle { height: 8px; }
+                    Text {
+                        text: root.dialog-subject;
+                        font-size: 12px;
+                        color: Theme.text;
+                        wrap: word-wrap;
+                    }
+                    Rectangle { height: 8px; }
+                    Text {
+                        text: root.dialog-note;
+                        font-size: 11.5px;
+                        color: Theme.text-3;
+                        height: 18px;
+                        vertical-alignment: center;
+                    }
+                    Rectangle { vertical-stretch: 1; }
+                    HorizontalLayout {
+                        height: 40px;
+                        spacing: 10px;
+                        cross-axis-alignment: center;
+                        Rectangle { horizontal-stretch: 1; }
+                        SecondaryButton {
+                            label: "取消";
+                            bw: 76px;
+                            bh: 36px;
+                            clicked => { root.close-dialog(); }
+                        }
+                        PrimaryButton {
+                            label: "删除";
+                            bw: 84px;
+                            enabled: true;
+                            clicked => { root.dialog-primary(); }
+                        }
+                    }
+                }
+            }
+
+            // 7: diagnostics
+            if root.dialog == 7 : Rectangle {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                width: 580px;
+                height: 520px;
+                border-radius: 16px;
+                background: Theme.panel;
+                border-width: 1px;
+                border-color: Theme.panel-line;
+                drop-shadow-blur: 34px;
+                drop-shadow-color: #00000055;
+                drop-shadow-offset-y: 12px;
+                VerticalLayout {
+                    padding: 24px;
+                    spacing: 0px;
+                    Text {
+                        text: "连接诊断";
+                        font-size: 17px;
+                        font-weight: 700;
+                        color: Theme.text;
+                        height: 24px;
+                        vertical-alignment: center;
+                    }
+                    Rectangle { height: 12px; }
+                    ScrollView {
+                        vertical-stretch: 1;
+                        width: 100%;
+                        VerticalLayout {
+                            width: 100%;
+                            spacing: 6px;
+                            padding-right: 6px;
+                            Text { text: "运行模式"; font-size: 11.5px; color: Theme.text-3; height: 16px; }
+                            Text { text: root.diag-mode; font-size: 12.5px; color: Theme.text; wrap: word-wrap; }
+                            Rectangle { height: 4px; }
+                            Text { text: "设备"; font-size: 11.5px; color: Theme.text-3; height: 16px; }
+                            Text { text: root.diag-device; font-size: 12.5px; color: Theme.text; wrap: word-wrap; }
+                            Rectangle { height: 4px; }
+                            Text { text: "连接状态"; font-size: 11.5px; color: Theme.text-3; height: 16px; }
+                            Text { text: root.diag-state; font-size: 12.5px; color: Theme.text; wrap: word-wrap; }
+                            Rectangle { height: 4px; }
+                            Text { text: "设备 ID"; font-size: 11.5px; color: Theme.text-3; height: 16px; }
+                            Text { text: root.diag-device-id; font-size: 12px; color: Theme.text; wrap: word-wrap; }
+                            Rectangle { height: 4px; }
+                            Text { text: "定义 / 协议"; font-size: 11.5px; color: Theme.text-3; height: 16px; }
+                            Text { text: root.diag-definition; font-size: 12px; color: Theme.text; wrap: word-wrap; }
+                            Rectangle { height: 4px; }
+                            Text { text: "备份目录"; font-size: 11.5px; color: Theme.text-3; height: 16px; }
+                            Text { text: root.diag-backup-dir; font-size: 12px; color: Theme.text; wrap: word-wrap; }
+                            Rectangle { height: 4px; }
+                            Text { text: "草稿目录"; font-size: 11.5px; color: Theme.text-3; height: 16px; }
+                            Text { text: root.diag-draft-dir; font-size: 12px; color: Theme.text; wrap: word-wrap; }
+                            if root.is-mock : Text { text: "模拟数据目录"; font-size: 11.5px; color: Theme.text-3; height: 16px; }
+                            if root.is-mock : Text { text: root.diag-mock-dir; font-size: 12px; color: Theme.text; wrap: word-wrap; }
+                            Rectangle { height: 6px; }
+                            Rectangle { height: 1px; background: Theme.line; }
+                            if root.is-mock : VerticalLayout {
+                                spacing: 6px;
+                                Rectangle { height: 4px; }
+                                Text {
+                                    text: "模拟重连场景（仅模拟模式）";
+                                    font-size: 11.5px;
+                                    color: Theme.text-3;
+                                    height: 16px;
+                                }
+                                HorizontalLayout {
+                                    height: 34px;
+                                    spacing: 8px;
+                                    SecondaryButton {
+                                        label: "未变化";
+                                        bw: 86px;
+                                        bh: 32px;
+                                        clicked => { root.set-reconnect-scenario(0); }
+                                    }
+                                    SecondaryButton {
+                                        label: "设备已同步";
+                                        bw: 102px;
+                                        bh: 32px;
+                                        clicked => { root.set-reconnect-scenario(1); }
+                                    }
+                                    SecondaryButton {
+                                        label: "设备冲突";
+                                        bw: 86px;
+                                        bh: 32px;
+                                        clicked => { root.set-reconnect-scenario(2); }
+                                    }
+                                }
+                                Text {
+                                    text: root.reconnect-scenario == 0
+                                        ? "当前：设备未变化，重连后保留草稿差异。"
+                                        : root.reconnect-scenario == 1
+                                            ? "当前：设备值已与草稿一致，重连后自动消除差异。"
+                                            : "当前：设备同一位置被改成其他值，重连后将列出冲突。";
+                                    font-size: 11.5px;
+                                    color: Theme.text-2;
+                                    wrap: word-wrap;
+                                }
+                            }
+                        }
+                    }
+                    Rectangle { height: 14px; }
+                    HorizontalLayout {
+                        height: 40px;
+                        spacing: 10px;
+                        cross-axis-alignment: center;
+                        if !root.connected : PrimaryButton {
+                            label: root.busy ? root.busy-label : "重新检测";
+                            bw: 100px;
+                            enabled: !root.busy;
+                            clicked => { root.request-reconnect(); }
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                        SecondaryButton {
+                            label: "关闭";
+                            bw: 76px;
+                            bh: 36px;
+                            clicked => { root.close-dialog(); }
+                        }
+                    }
+                }
+            }
+
+            // 8: conflicts
+            if root.dialog == 8 : Rectangle {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                width: 600px;
+                height: 540px;
+                border-radius: 16px;
+                background: Theme.panel;
+                border-width: 1px;
+                border-color: Theme.panel-line;
+                drop-shadow-blur: 34px;
+                drop-shadow-color: #00000055;
+                drop-shadow-offset-y: 12px;
+                VerticalLayout {
+                    padding: 24px;
+                    spacing: 0px;
+                    Text {
+                        text: root.conflicts-heading;
+                        font-size: 17px;
+                        font-weight: 700;
+                        color: Theme.text;
+                        height: 24px;
+                        vertical-alignment: center;
+                    }
+                    Rectangle { height: 8px; }
+                    Text {
+                        text: root.conflicts-sub;
+                        font-size: 12.5px;
+                        color: Theme.text-2;
+                        wrap: word-wrap;
+                    }
+                    Rectangle { height: 10px; }
+                    HorizontalLayout {
+                        height: 30px;
+                        spacing: 8px;
+                        cross-axis-alignment: center;
+                        TextButton {
+                            label: "全部保留草稿";
+                            bw: 102px;
+                            tint: Theme.text-2;
+                            clicked => { root.set-all-conflicts(1); }
+                        }
+                        TextButton {
+                            label: "全部采用设备";
+                            bw: 102px;
+                            tint: Theme.text-2;
+                            clicked => { root.set-all-conflicts(2); }
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                    }
+                    Rectangle { height: 8px; }
+                    ScrollView {
+                        vertical-stretch: 1;
+                        width: 100%;
+                        VerticalLayout {
+                            width: 100%;
+                            spacing: 10px;
+                            padding-right: 4px;
+                            for c in root.conflicts : Rectangle {
+                                height: 92px;
+                                border-radius: 10px;
+                                background: Theme.input-bg;
+                                border-width: 1px;
+                                border-color: Theme.panel-line;
+                                Text {
+                                    x: 12px;
+                                    y: 8px;
+                                    height: 20px;
+                                    vertical-alignment: center;
+                                    text: c.title;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                    color: Theme.text;
+                                }
+                                Text {
+                                    x: 12px;
+                                    y: 30px;
+                                    width: parent.width - 24px;
+                                    height: 22px;
+                                    vertical-alignment: center;
+                                    text: c.detail;
+                                    font-size: 11.5px;
+                                    color: Theme.text-2;
+                                    overflow: elide;
+                                }
+                                HorizontalLayout {
+                                    x: 12px;
+                                    y: 54px;
+                                    width: parent.width - 24px;
+                                    height: 30px;
+                                    spacing: 8px;
+                                    Rectangle {
+                                        width: 110px;
+                                        height: 30px;
+                                        border-radius: 7px;
+                                        background: c.choice == 1 ? Theme.accent : Theme.panel;
+                                        border-width: 1px;
+                                        border-color: c.choice == 1 ? Theme.accent : Theme.panel-line;
+                                        Text {
+                                            text: "保留草稿";
+                                            width: 100%;
+                                            height: 100%;
+                                            horizontal-alignment: center;
+                                            vertical-alignment: center;
+                                            font-size: 12px;
+                                            font-weight: 600;
+                                            color: c.choice == 1 ? Theme.accent-ink : Theme.text;
+                                        }
+                                        TouchArea {
+                                            width: 100%;
+                                            height: 100%;
+                                            mouse-cursor: pointer;
+                                            clicked => { root.choose-conflict(c.index, 1); }
+                                        }
+                                    }
+                                    Rectangle {
+                                        width: 110px;
+                                        height: 30px;
+                                        border-radius: 7px;
+                                        background: c.choice == 2 ? Theme.accent : Theme.panel;
+                                        border-width: 1px;
+                                        border-color: c.choice == 2 ? Theme.accent : Theme.panel-line;
+                                        Text {
+                                            text: "采用设备";
+                                            width: 100%;
+                                            height: 100%;
+                                            horizontal-alignment: center;
+                                            vertical-alignment: center;
+                                            font-size: 12px;
+                                            font-weight: 600;
+                                            color: c.choice == 2 ? Theme.accent-ink : Theme.text;
+                                        }
+                                        TouchArea {
+                                            width: 100%;
+                                            height: 100%;
+                                            mouse-cursor: pointer;
+                                            clicked => { root.choose-conflict(c.index, 2); }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Rectangle { height: 14px; }
+                    HorizontalLayout {
+                        height: 40px;
+                        spacing: 10px;
+                        cross-axis-alignment: center;
+                        Rectangle { horizontal-stretch: 1; }
+                        if root.dialog-closable : SecondaryButton {
+                            label: "取消";
+                            bw: 76px;
+                            bh: 36px;
+                            clicked => { root.close-dialog(); }
+                        }
+                        PrimaryButton {
+                            label: "应用选择";
+                            bw: 100px;
+                            enabled: root.conflicts-ready;
+                            clicked => { root.dialog-primary(); }
+                        }
+                    }
+                }
+            }
+
+            // 9: settings
+            if root.dialog == 9 : Rectangle {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                width: 600px;
+                height: 600px;
+                border-radius: 16px;
+                background: Theme.panel;
+                border-width: 1px;
+                border-color: Theme.panel-line;
+                drop-shadow-blur: 34px;
+                drop-shadow-color: #00000055;
+                drop-shadow-offset-y: 12px;
+                VerticalLayout {
+                    padding: 24px;
+                    spacing: 0px;
+                    Text {
+                        text: "设置";
+                        font-size: 17px;
+                        font-weight: 700;
+                        color: Theme.text;
+                        height: 24px;
+                        vertical-alignment: center;
+                    }
+                    Rectangle { height: 12px; }
+                    ScrollView {
+                        vertical-stretch: 1;
+                        width: 100%;
+                        VerticalLayout {
+                            width: 100%;
+                            spacing: 6px;
+                            padding-right: 6px;
+                            Text { text: "输入监控权限"; font-size: 12.5px; font-weight: 600; color: Theme.text; height: 20px; }
+                            Text {
+                                text: "macOS 需要在“系统设置 › 隐私与安全性 › 输入监控”中允许 IQUNIX-DRIVE。未授权时无法打开 USB Raw HID 设备，可在诊断中重新检测。";
+                                font-size: 12px;
+                                color: Theme.text-2;
+                                wrap: word-wrap;
+                            }
+                            Rectangle { height: 6px; }
+                            Rectangle { height: 1px; background: Theme.line; }
+                            Rectangle { height: 6px; }
+                            Text { text: "键盘定义"; font-size: 12.5px; font-weight: 600; color: Theme.text; height: 20px; }
+                            Text { text: root.diag-definition; font-size: 12px; color: Theme.text-2; wrap: word-wrap; }
+                            Rectangle { height: 6px; }
+                            Rectangle { height: 1px; background: Theme.line; }
+                            Rectangle { height: 6px; }
+                            Text { text: "Git 同步"; font-size: 12.5px; font-weight: 600; color: Theme.text; height: 20px; }
+                            Text {
+                                text: "备份目录可通过 iqunixctl git-link 链接到独立的 Git 仓库；提交与推送需手动发起，远端失败不影响本地备份。";
+                                font-size: 12px;
+                                color: Theme.text-2;
+                                wrap: word-wrap;
+                            }
+                            Rectangle { height: 6px; }
+                            Rectangle { height: 1px; background: Theme.line; }
+                            Rectangle { height: 6px; }
+                            Text { text: "目录"; font-size: 12.5px; font-weight: 600; color: Theme.text; height: 20px; }
+                            Text { text: "备份目录：" + root.diag-backup-dir; font-size: 12px; color: Theme.text-2; wrap: word-wrap; }
+                            Text { text: "草稿目录：" + root.diag-draft-dir; font-size: 12px; color: Theme.text-2; wrap: word-wrap; }
+                            if root.is-mock : Text { text: "模拟目录：" + root.diag-mock-dir; font-size: 12px; color: Theme.text-2; wrap: word-wrap; }
+                            Rectangle { height: 6px; }
+                            Rectangle { height: 1px; background: Theme.line; }
+                            Rectangle { height: 6px; }
+                            HorizontalLayout {
+                                height: 26px;
+                                spacing: 9px;
+                                cross-axis-alignment: center;
+                                CheckBox {
+                                    checked: root.reduce-motion;
+                                    toggled => { root.set-reduce-motion(!root.reduce-motion); }
+                                }
+                                Text {
+                                    text: "减少动态效果（灯效预览不做呼吸动画）";
+                                    font-size: 12.5px;
+                                    color: Theme.text;
+                                    vertical-alignment: center;
+                                }
+                            }
+                            Text {
+                                text: "默认跟随系统外观与辅助功能设置。";
+                                font-size: 11.5px;
+                                color: Theme.text-3;
+                                wrap: word-wrap;
+                            }
+                        }
+                    }
+                    Rectangle { height: 14px; }
+                    HorizontalLayout {
+                        height: 40px;
+                        spacing: 10px;
+                        cross-axis-alignment: center;
+                        if !root.connected : PrimaryButton {
+                            label: root.busy ? root.busy-label : "重新检测";
+                            bw: 100px;
+                            enabled: !root.busy;
+                            clicked => { root.request-reconnect(); }
+                        }
+                        SecondaryButton {
+                            label: "连接诊断";
+                            bw: 96px;
+                            bh: 36px;
+                            clicked => { root.open-diagnostics(); }
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                        SecondaryButton {
+                            label: "关闭";
+                            bw: 76px;
+                            bh: 36px;
+                            clicked => { root.close-dialog(); }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
