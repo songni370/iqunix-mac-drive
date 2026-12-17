@@ -862,45 +862,42 @@ fn array_of_arrays(value: Option<&Value>) -> Option<Vec<&Vec<Value>>> {
 fn parse_usb_id(value: Option<&Value>) -> Option<String> {
     match value? {
         Value::String(text) => {
-            let mut text = text.trim();
-            if let Some(rest) = text
+            let text = text.trim();
+            let digits = text
                 .strip_prefix("0x")
                 .or_else(|| text.strip_prefix("0X"))
-            {
-                text = rest;
-            }
-            if text.is_empty() {
-                return None;
-            }
-            let number = u32::from_str_radix(text, 16).ok()?;
-            Some(format!("0x{:04X}", number & 0xFFFF))
+                .unwrap_or(text);
+            parse_hex_u16_digits(digits).map(hex16)
         }
         Value::Number(number) => {
-            let raw = number
-                .as_u64()
-                .or_else(|| number.as_i64().map(|value| value as u64))
-                .or_else(|| {
-                    number
-                        .as_f64()
-                        .filter(|value| value.is_finite())
-                        .map(|value| value.trunc() as i64 as u64)
-                })?;
-            Some(format!("0x{:04X}", raw as u32 & 0xFFFF))
+            let raw = if let Some(uint) = number.as_u64() {
+                u16::try_from(uint).ok()?
+            } else if let Some(int) = number.as_i64() {
+                u16::try_from(int).ok()?
+            } else {
+                // Reject fractional/float JSON numbers instead of truncating.
+                return None;
+            };
+            Some(hex16(raw))
         }
         _ => None,
     }
 }
 
-fn parse_hex_u16(text: &str) -> Option<u16> {
-    let text = text.trim();
-    let text = text
-        .strip_prefix("0x")
-        .or_else(|| text.strip_prefix("0X"))
-        .unwrap_or(text);
-    if text.is_empty() {
+fn parse_hex_u16_digits(text: &str) -> Option<u16> {
+    if text.is_empty() || !text.bytes().all(|byte| byte.is_ascii_hexdigit()) {
         return None;
     }
     u16::from_str_radix(text, 16).ok()
+}
+
+fn parse_hex_u16(text: &str) -> Option<u16> {
+    let text = text.trim();
+    let digits = text
+        .strip_prefix("0x")
+        .or_else(|| text.strip_prefix("0X"))
+        .unwrap_or(text);
+    parse_hex_u16_digits(digits)
 }
 
 fn normalize_hex16(value: &str) -> Option<u16> {
@@ -1006,6 +1003,11 @@ impl DefinitionStore {
             .filter_map(|path| {
                 let bytes = fs::read(&path).ok()?;
                 let definition = parse_definition_bytes(&bytes).ok()?;
+                // Invalid/missing IDs parse to 0x0000; never expose them as
+                // matchable definitions even if the file was placed manually.
+                if definition.vendor_id == "0x0000" || definition.product_id == "0x0000" {
+                    return None;
+                }
                 let detail = path.file_name()?.to_string_lossy().into_owned();
                 Some(ResolvedDefinition {
                     definition,
@@ -1875,12 +1877,124 @@ mod tests {
             assert_eq!(def.vendor_id, "0x0000", "raw {raw}");
             assert_eq!(def.product_id, "0x0000", "raw {raw}");
         }
-        // Floating-point JSON numbers follow the Swift integer truncation path.
+        // Floating-point JSON numbers are rejected instead of truncated.
         let float_id = parse_definition(
-            r#"{"name":"Float","vendorId":4660.9,"productId":"0x0002","matrix":{"rows":1,"cols":1}}"#,
+            r#"{"name":"Float","vendorId":4660.0,"productId":"0x0002","matrix":{"rows":1,"cols":1}}"#,
         )
         .unwrap();
-        assert_eq!(float_id.vendor_id, "0x1234");
+        assert_eq!(float_id.vendor_id, "0x0000");
+    }
+
+    #[test]
+    fn usb_ids_are_strict_lossless_u16_without_wraparound_or_truncation() {
+        let cases = [
+            ("\"0x1320F\"", "0x0000"),
+            ("\"0x10000\"", "0x0000"),
+            ("\"10000\"", "0x0000"),
+            ("\"0xFFFFF\"", "0x0000"),
+            ("\"+1234\"", "0x0000"),
+            ("\"-1234\"", "0x0000"),
+            ("\"0x 1234\"", "0x0000"),
+            ("\"12.5\"", "0x0000"),
+            ("\"0x1234zz\"", "0x0000"),
+            ("\"0x\"", "0x0000"),
+            ("\"\"", "0x0000"),
+            ("65535", "0xFFFF"),
+            ("0", "0x0000"),
+            ("-1", "0x0000"),
+            ("-65535", "0x0000"),
+            ("65536", "0x0000"),
+            ("4294967295", "0x0000"),
+            ("4660.9", "0x0000"),
+            ("4660.0", "0x0000"),
+            ("true", "0x0000"),
+            ("null", "0x0000"),
+            ("[]", "0x0000"),
+        ];
+        for (raw, expected) in cases {
+            let json = format!(
+                r#"{{"name":"Strict","vendorId":{raw},"productId":"0x5055","matrix":{{"rows":1,"cols":1}}}}"#
+            );
+            let def = parse_definition(&json).unwrap();
+            assert_eq!(def.vendor_id, expected, "raw {raw}");
+        }
+        assert_eq!(parse_hex_u16("0x320F"), Some(0x320F));
+        assert_eq!(parse_hex_u16(" 5055 "), Some(0x5055));
+        for raw in [
+            "0x1320F",
+            "0x10000",
+            "10000",
+            "0xFFFFF",
+            "+1234",
+            "-1234",
+            "12.5",
+            "0x",
+            "0x1234zz",
+            "€",
+        ] {
+            assert_eq!(parse_hex_u16(raw), None, "raw {raw}");
+            assert!(cli(&["lookup-definition", raw, "5055"], &resources()).is_err());
+        }
+    }
+
+    #[test]
+    fn invalid_ids_cannot_be_imported_or_matched() {
+        let tmp = tempfile::tempdir().unwrap();
+        let user_dir = tmp.path().join("user");
+        let store = DefinitionStore::new(resources(), &user_dir);
+        let src_dir = tmp.path().join("src");
+        fs::create_dir_all(&src_dir).unwrap();
+        let invalid_vendor_ids = [
+            "\"0x1320F\"",
+            "\"0x10000\"",
+            "\"10000\"",
+            "\"-1\"",
+            "\"+320F\"",
+            "\"320F.5\"",
+            "\"0x320Fz\"",
+            "-1",
+            "65536",
+            "45071.5",
+            "45071.0",
+        ];
+        for (index, raw) in invalid_vendor_ids.iter().enumerate() {
+            let body = format!(
+                r#"{{"name":"Bad {index}","vendorId":{raw},"productId":"0x5055","matrix":{{"rows":1,"cols":1}}}}"#
+            );
+            let path = src_dir.join(format!("bad-{index}.json"));
+            fs::write(&path, &body).unwrap();
+            let error = store.import_definition(&path).unwrap_err().to_string();
+            assert!(error.contains(MISSING_USB_ID_MESSAGE), "raw {raw}: {error}");
+            assert!(store.user_entries().is_empty(), "raw {raw}");
+            // The spoofed real-device VID must not match this definition.
+            let resolved = store.resolve(0x320F, 0x5055).unwrap().unwrap();
+            assert_eq!(resolved.source, DefinitionSource::BuiltinMQ80, "raw {raw}");
+            assert_eq!(
+                store.lookup(0, 0x5055).unwrap(),
+                LookupResult::NotFound,
+                "raw {raw}"
+            );
+            assert!(store.candidates(0, 0x5055).unwrap().is_empty(), "raw {raw}");
+        }
+        assert!(!user_dir.exists());
+
+        // A manually placed invalid-ID file is still ignored for matching.
+        fs::create_dir_all(&user_dir).unwrap();
+        fs::write(
+            user_dir.join("manual-invalid.json"),
+            r#"{"name":"Manual Bad","vendorId":"0x1320F","productId":"0x5055","matrix":{"rows":1,"cols":1}}"#,
+        )
+        .unwrap();
+        assert!(store.user_entries().is_empty());
+        assert_eq!(
+            store.lookup(0x320F, 0x5055).unwrap(),
+            LookupResult::Found(Box::new(mq80_resolved()))
+        );
+        assert_eq!(
+            store.lookup(0, 0x5055).unwrap(),
+            LookupResult::NotFound
+        );
+        assert!(store.resolve(0, 0x5055).unwrap().is_none());
     }
 
     #[test]
