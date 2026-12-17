@@ -1846,7 +1846,8 @@ mod tests {
 
     #[test]
     fn json_parsing_boundaries_bom_invalid_payloads_and_unicode_ids() {
-        let body = r#"{"name":"BOM","vendorId":"0x1","productId":"0x2","matrix":{"rows":1,"cols":1}}"#;
+        let body =
+            r#"{"name":"BOM","vendorId":"0x1","productId":"0x2","matrix":{"rows":1,"cols":1}}"#;
         let mut with_bom = vec![0xEF, 0xBB, 0xBF];
         with_bom.extend_from_slice(body.as_bytes());
         let from_text = parse_definition(&format!("\u{FEFF}{body}")).unwrap();
@@ -1856,7 +1857,9 @@ mod tests {
 
         let invalid = parse_definition("{broken").unwrap_err().to_string();
         assert!(invalid.contains(INVALID_DEFINITION_MESSAGE));
-        let invalid_utf8 = parse_definition_bytes(&[0xFF, 0xFE]).unwrap_err().to_string();
+        let invalid_utf8 = parse_definition_bytes(&[0xFF, 0xFE])
+            .unwrap_err()
+            .to_string();
         assert!(invalid_utf8.contains(INVALID_DEFINITION_MESSAGE));
         assert!(parse_definition("null").is_err());
         assert!(parse_definition_value(&Value::Null).is_none());
@@ -1916,15 +1919,7 @@ mod tests {
         assert_eq!(parse_hex_u16("0x320F"), Some(0x320F));
         assert_eq!(parse_hex_u16(" 5055 "), Some(0x5055));
         for raw in [
-            "0x1320F",
-            "0x10000",
-            "10000",
-            "0xFFFFF",
-            "+1234",
-            "-1234",
-            "12.5",
-            "0x",
-            "0x1234zz",
+            "0x1320F", "0x10000", "10000", "0xFFFFF", "+1234", "-1234", "12.5", "0x", "0x1234zz",
             "€",
         ] {
             assert_eq!(parse_hex_u16(raw), None, "raw {raw}");
@@ -1985,10 +1980,7 @@ mod tests {
             store.lookup(0x320F, 0x5055).unwrap(),
             LookupResult::Found(Box::new(mq80_resolved()))
         );
-        assert_eq!(
-            store.lookup(0, 0x5055).unwrap(),
-            LookupResult::NotFound
-        );
+        assert_eq!(store.lookup(0, 0x5055).unwrap(), LookupResult::NotFound);
         assert!(store.resolve(0, 0x5055).unwrap().is_none());
     }
 
@@ -2005,7 +1997,10 @@ mod tests {
 
         let invalid_utf8 = src_dir.path().join("invalid-utf8.json");
         fs::write(&invalid_utf8, [0xFF, 0xFE]).unwrap();
-        let error = store.import_definition(&invalid_utf8).unwrap_err().to_string();
+        let error = store
+            .import_definition(&invalid_utf8)
+            .unwrap_err()
+            .to_string();
         assert!(error.contains(INVALID_DEFINITION_MESSAGE));
 
         let zero_id = src_dir.path().join("zero-id.json");
@@ -2049,10 +2044,22 @@ mod tests {
                 r#"{{"name":"{name}","vendorId":"{vid}","productId":"{pid}","matrix":{{"rows":1,"cols":1}}}}"#
             )
         };
-        fs::write(user_dir.join("valid.JSON"), valid("Upper", "0x1111", "0x2222")).unwrap();
+        fs::write(
+            user_dir.join("valid.JSON"),
+            valid("Upper", "0x1111", "0x2222"),
+        )
+        .unwrap();
         fs::write(user_dir.join("corrupt.json"), "{not json").unwrap();
-        fs::write(user_dir.join(".hidden.json"), valid("Hidden", "0x3333", "0x4444")).unwrap();
-        fs::write(user_dir.join("notes.txt"), valid("Notes", "0x5555", "0x6666")).unwrap();
+        fs::write(
+            user_dir.join(".hidden.json"),
+            valid("Hidden", "0x3333", "0x4444"),
+        )
+        .unwrap();
+        fs::write(
+            user_dir.join("notes.txt"),
+            valid("Notes", "0x5555", "0x6666"),
+        )
+        .unwrap();
         let store = DefinitionStore::new(resources(), &user_dir);
         let entries = store.user_entries();
         assert_eq!(entries.len(), 1);
