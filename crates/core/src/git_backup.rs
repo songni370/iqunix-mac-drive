@@ -215,12 +215,19 @@ fn absolutize(path: &Path) -> Result<PathBuf> {
     Ok(cleaned)
 }
 
+fn is_url_host_char(ch: char) -> bool {
+    !ch.is_ascii()
+        || ch.is_ascii_alphanumeric()
+        || matches!(ch, '.' | '-' | '_' | ':' | '[' | ']' | '%' | '~')
+}
+
 /// Remove credentials embedded in URL user-info (for example
 /// `https://user:token@host/repo.git`) before any text is logged or shown.
 fn sanitize_credentials(input: &str) -> String {
-    const AUTHORITY_TERMINATORS: &[char] = &[
-        '/', '?', '#', '\'', '"', '`', '<', '>', ')', '\\', ',', ';', '}', ']',
-    ];
+    // Legal userinfo characters include sub-delims such as `,`, `;`, `'` and
+    // `)`. Only stop scanning the authority on characters that cannot appear
+    // in a raw URL authority or that clearly wrap it in surrounding text.
+    const AUTHORITY_TERMINATORS: &[char] = &['/', '?', '#', '"', '`', '<', '>', '\\'];
     let mut output = String::with_capacity(input.len());
     let mut cursor = 0;
     while cursor < input.len() {
@@ -233,19 +240,29 @@ fn sanitize_credentials(input: &str) -> String {
         output.push_str(&input[cursor..authority_start]);
 
         let tail = &input[authority_start..];
-        let authority_len = tail
+        let candidate_len = tail
             .char_indices()
             .find(|(_, ch)| ch.is_whitespace() || AUTHORITY_TERMINATORS.contains(ch))
             .map_or(tail.len(), |(offset, _)| offset);
-        let authority = &tail[..authority_len];
+        let candidate = &tail[..candidate_len];
 
-        if let Some(at) = authority.rfind('@') {
+        if let Some(at) = candidate.rfind('@') {
             output.push_str("***@");
-            output.push_str(&authority[at + 1..]);
+            let host_tail = &candidate[at + 1..];
+            let host_len = host_tail
+                .char_indices()
+                .find(|(_, ch)| !is_url_host_char(*ch))
+                .map_or(host_tail.len(), |(offset, _)| offset);
+            output.push_str(&host_tail[..host_len]);
+            cursor = authority_start + at + 1 + host_len;
         } else {
-            output.push_str(authority);
+            let host_len = candidate
+                .char_indices()
+                .find(|(_, ch)| !is_url_host_char(*ch))
+                .map_or(candidate.len(), |(offset, _)| offset);
+            output.push_str(&candidate[..host_len]);
+            cursor = authority_start + host_len;
         }
-        cursor = authority_start + authority_len;
     }
     output
 }
@@ -1567,6 +1584,74 @@ mod tests {
             assert!(!error.contains(secret), "{error}");
         }
         assert!(error.contains("https://***@example.com/repo.git"));
+    }
+
+    #[test]
+    fn sanitize_credentials_allows_legal_userinfo_punctuation() {
+        let cases = [
+            (
+                "https://u:a,b;c)@example.org/x",
+                "https://***@example.org/x",
+            ),
+            (
+                "https://u:a'b(c),d;e@example.org/x",
+                "https://***@example.org/x",
+            ),
+            ("https://u:a,b;c)@example.org", "https://***@example.org"),
+            (
+                "fatal: Authentication failed for 'https://u:a,b;c)@example.org'",
+                "fatal: Authentication failed for 'https://***@example.org'",
+            ),
+            (
+                "https://u:a,b;c)@example.org,https://v:d;e@example.net/y",
+                "https://***@example.org,https://***@example.net/y",
+            ),
+            (
+                "https://example.org,https://v:d;e@example.net/y",
+                "https://example.org,https://***@example.net/y",
+            ),
+            (
+                "ssh://git:to'ken@example.org/org/repo.git",
+                "ssh://***@example.org/org/repo.git",
+            ),
+            (
+                "(https://u:a,b;c)@example.org/x)",
+                "(https://***@example.org/x)",
+            ),
+            (
+                "https://u:p@ss,;)'@example.org/x",
+                "https://***@example.org/x",
+            ),
+        ];
+        for (input, expected) in cases {
+            let sanitized = sanitize_credentials(input);
+            assert_eq!(sanitized, expected, "input: {input}");
+            for secret in ["a,b;c", "a'b(c)", "d;e", "to'ken", "p@ss", "u:"] {
+                assert!(
+                    !sanitized.contains(secret),
+                    "leaked {secret} from {input}: {sanitized}"
+                );
+            }
+        }
+
+        let secret_url = "https://u:s3cr3t,p;w)'d@example.org/x";
+        let raw = RawOutput {
+            stdout: format!("output {secret_url}\n"),
+            stderr: format!("fatal: unable to access '{secret_url}'"),
+            exit_code: 128,
+        };
+        let public = raw.to_public(&["fetch", secret_url]);
+        for rendered in [
+            public.arguments.join(" "),
+            public.stdout.clone(),
+            public.stderr.clone(),
+            format!("{:#}", command_failed(&["fetch", secret_url], &raw)),
+        ] {
+            assert!(!rendered.contains("s3cr3t"), "{rendered}");
+            assert!(!rendered.contains("p;w)'d"), "{rendered}");
+            assert!(!rendered.contains("u:"), "{rendered}");
+            assert!(rendered.contains("https://***@example.org/x"), "{rendered}");
+        }
     }
 
     #[test]

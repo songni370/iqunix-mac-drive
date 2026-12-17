@@ -169,11 +169,13 @@ fn git_status_redacts_remote_credentials() {
             "remote",
             "add",
             "origin",
-            "https://user:super-secret-token@example.invalid/repo.git",
+            "https://user:super,secret;'token)@example.invalid/repo.git",
         ],
     );
     let output = env.run(&["git-status"]);
-    assert!(!output.contains("super-secret-token"), "{output}");
+    assert!(!output.contains("super"), "{output}");
+    assert!(!output.contains("secret"), "{output}");
+    assert!(!output.contains("token"), "{output}");
     assert!(!output.contains("user:"), "{output}");
     assert!(output.contains("***@example.invalid/repo.git"), "{output}");
 }
