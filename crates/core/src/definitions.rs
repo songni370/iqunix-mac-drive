@@ -870,14 +870,9 @@ fn parse_usb_id(value: Option<&Value>) -> Option<String> {
             parse_hex_u16_digits(digits).map(hex16)
         }
         Value::Number(number) => {
-            let raw = if let Some(uint) = number.as_u64() {
-                u16::try_from(uint).ok()?
-            } else if let Some(int) = number.as_i64() {
-                u16::try_from(int).ok()?
-            } else {
-                // Reject fractional/float JSON numbers instead of truncating.
-                return None;
-            };
+            // `as_u64` rejects negative and fractional/float JSON numbers;
+            // `try_from` rejects values outside the u16 USB ID range.
+            let raw = u16::try_from(number.as_u64()?).ok()?;
             Some(hex16(raw))
         }
         _ => None,
