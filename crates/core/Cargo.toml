@@ -1,0 +1,13 @@
+[package]
+name = "iqunix-core"
+version = "0.3.0"
+edition = "2021"
+
+[dependencies]
+iqunix-device = { path = "../device" }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+tempfile = "3"
+base64 = "0.22"
